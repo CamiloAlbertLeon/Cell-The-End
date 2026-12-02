@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cel The End — celulares, tablets y accesorios con financiamiento" />
+    <meta name="theme-color" content="#2B59E8" />
+    <title>Cel The End — Celulares y accesorios</title>
+    <script>
+      // Aplica el tema guardado antes de pintar, para evitar un parpadeo blanco.
+      try {
+        var p = JSON.parse(localStorage.getItem('celtheend_preferencias') || '{}');
+        var oscuro = p.tema === 'oscuro' || (p.tema === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (oscuro) document.documentElement.dataset.tema = 'oscuro';
+        if (p.tamanoTexto) document.documentElement.dataset.texto = p.tamanoTexto;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

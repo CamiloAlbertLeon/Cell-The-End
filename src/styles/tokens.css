@@ -1,0 +1,77 @@
+/* ============================================================
+   TOKENS — mismos valores que las variables del Figma
+   ("Cel The End / Colores" y estilos de texto "Cel The End/…")
+   ============================================================ */
+:root {
+  --blanco: #ffffff;          /* superficie de tarjetas */
+  --fondo: #f6f8ff;
+  --tinta: #121a3d;
+  --texto-suave: #586179;
+  --borde: #e2e6f2;
+  --azul-600: #2b59e8;        /* acento (cambia con Preferencias) */
+  --azul-700: #1f45c2;
+  --azul-100: #dce6ff;
+  --azul-50: #eef3ff;
+  --enlace: #2b59e8;
+  --morado-600: #7b3fe4;
+  --morado-700: #6430c4;
+  --morado-100: #e8ddfd;
+  --morado-50: #f4efff;
+  --exito: #13865a;
+  --exito-50: #e4f6ee;
+  --aviso: #a35f00;
+  --aviso-50: #fff3dc;
+  --error: #c8324a;
+  --error-50: #fde8ec;
+  --sobre-acento: #ffffff;    /* texto encima de botones de color */
+  --velo: rgba(18, 26, 61, 0.45);
+  --sombra: 0 1px 2px rgba(18, 26, 61, 0.05), 0 8px 24px rgba(18, 26, 61, 0.06);
+  --sombra-fuerte: 0 18px 50px rgba(18, 26, 61, 0.18);
+
+  --radio-campo: 10px;
+  --radio-tarjeta: 16px;
+  --radio-grande: 20px;
+  --radio-pildora: 999px;
+  --ancho-max: 1200px;
+  --margen: 40px;
+  --hueco: 24px;
+  --fuente: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Tema oscuro ---------- */
+[data-tema='oscuro'] {
+  --blanco: #161e44;
+  --fondo: #0e1430;
+  --tinta: #f1f3fb;
+  --texto-suave: #a9b1cc;
+  --borde: #2a3463;
+  --morado-600: #8b5cf6;
+  --morado-700: #c9b3ff;
+  --morado-100: #3a2c6e;
+  --morado-50: #241c4a;
+  --exito: #4ade9a;
+  --exito-50: #10372a;
+  --aviso: #f5b14c;
+  --aviso-50: #3a2a0a;
+  --error: #ff7a8f;
+  --error-50: #3d1520;
+  --velo: rgba(0, 0, 0, 0.6);
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --sombra-fuerte: 0 18px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* ---------- Alto contraste ---------- */
+[data-contraste='alto'] { --texto-suave: #2e3655; --borde: #9aa3bf; }
+[data-tema='oscuro'][data-contraste='alto'] { --texto-suave: #d5daee; --borde: #5b6696; }
+
+/* ---------- Tamaño del texto (todo usa rem) ---------- */
+html { font-size: 16px; }
+html[data-texto='pequeno'] { font-size: 14.5px; }
+html[data-texto='grande'] { font-size: 18px; }
+
+/* ---------- Modo compacto ---------- */
+[data-compacto='si'] { --hueco: 14px; --margen: 24px; }
+
+@media (max-width: 760px) { :root { --margen: 16px; --hueco: 16px; } }

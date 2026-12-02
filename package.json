@@ -1,0 +1,28 @@
+{
+  "name": "cel-the-end",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Cel The End — tienda de celulares: tienda, financiamiento, cuentas, panel de administración y apartado de ventas (React + Vite + json-server)",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c magenta,cyan \"npm:api\" \"npm:web\"",
+    "api": "json-server --watch db.json --port 3001",
+    "web": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "reset-db": "node -e \"require('fs').copyFileSync('db.semilla.json','db.json'); console.log('db.json restaurado')\"",
+    "fotos": "node scripts/importar-fotos.mjs"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "json-server": "0.17.4",
+    "vite": "^5.4.11"
+  }
+}

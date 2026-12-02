@@ -1,0 +1,3191 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Galaxy S25",
+      "marca": "Samsung",
+      "categoria": "celulares",
+      "descripcion": "Gama alta compacta con pantalla Dynamic AMOLED, cámara triple y funciones de IA integradas.",
+      "especificaciones": {
+        "Pantalla": "6.2\" AMOLED 120 Hz",
+        "Cámara": "50 MP + 12 MP + 10 MP",
+        "Batería": "4000 mAh",
+        "RAM": "12 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-s25-negro.webp",
+        "img/productos/galaxy-s25-atras.webp",
+        "img/productos/galaxy-s25-frente.webp",
+        "img/productos/galaxy-s25-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 2,
+      "nombre": "Galaxy A56",
+      "marca": "Samsung",
+      "categoria": "celulares",
+      "descripcion": "Gama media con buena batería, pantalla Super AMOLED y resistencia al agua.",
+      "especificaciones": {
+        "Pantalla": "6.7\" Super AMOLED 120 Hz",
+        "Cámara": "50 MP triple",
+        "Batería": "5000 mAh",
+        "RAM": "8 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-a56-grafito.webp",
+        "img/productos/galaxy-a56-atras.webp",
+        "img/productos/galaxy-a56-frente.webp",
+        "img/productos/galaxy-a56-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 3,
+      "nombre": "Galaxy A16",
+      "marca": "Samsung",
+      "categoria": "celulares",
+      "descripcion": "Opción económica con pantalla grande y varios años de actualizaciones.",
+      "especificaciones": {
+        "Pantalla": "6.7\" Super AMOLED 90 Hz",
+        "Cámara": "50 MP triple",
+        "Batería": "5000 mAh",
+        "RAM": "4 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-a16-negro.webp",
+        "img/productos/galaxy-a16-atras.webp",
+        "img/productos/galaxy-a16-frente.webp",
+        "img/productos/galaxy-a16-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 4,
+      "nombre": "iPhone 16",
+      "marca": "Apple",
+      "categoria": "celulares",
+      "descripcion": "Chip de última generación, botón de cámara y excelente rendimiento en video.",
+      "especificaciones": {
+        "Pantalla": "6.1\" OLED",
+        "Cámara": "48 MP + 12 MP",
+        "Batería": "Todo el día",
+        "Almacenamiento": "128 / 256 GB",
+        "Sistema": "iOS"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/iphone-16-negro.webp",
+        "img/productos/iphone-16-atras.webp",
+        "img/productos/iphone-16-frente.webp",
+        "img/productos/iphone-16-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 5,
+      "nombre": "iPhone 15",
+      "marca": "Apple",
+      "categoria": "celulares",
+      "descripcion": "Dynamic Island, puerto USB-C y cámara principal de 48 MP a mejor precio.",
+      "especificaciones": {
+        "Pantalla": "6.1\" OLED",
+        "Cámara": "48 MP + 12 MP",
+        "Batería": "Todo el día",
+        "Almacenamiento": "128 GB",
+        "Sistema": "iOS"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/iphone-15-negro.webp",
+        "img/productos/iphone-15-atras.webp",
+        "img/productos/iphone-15-frente.webp",
+        "img/productos/iphone-15-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 6,
+      "nombre": "Redmi Note 14",
+      "marca": "Xiaomi",
+      "categoria": "celulares",
+      "descripcion": "El más vendido de la gama económica: pantalla AMOLED y carga rápida.",
+      "especificaciones": {
+        "Pantalla": "6.67\" AMOLED 120 Hz",
+        "Cámara": "108 MP",
+        "Batería": "5500 mAh",
+        "RAM": "8 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/redmi-note-14-negro.webp",
+        "img/productos/redmi-note-14-atras.webp",
+        "img/productos/redmi-note-14-frente.webp",
+        "img/productos/redmi-note-14-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 7,
+      "nombre": "Xiaomi 14T",
+      "marca": "Xiaomi",
+      "categoria": "celulares",
+      "descripcion": "Cámaras co-desarrolladas para fotografía, pantalla de 144 Hz y carga de 67 W.",
+      "especificaciones": {
+        "Pantalla": "6.67\" AMOLED 144 Hz",
+        "Cámara": "50 MP triple",
+        "Batería": "5000 mAh",
+        "RAM": "12 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/xiaomi-14t-gris-titanio.webp",
+        "img/productos/xiaomi-14t-atras.webp",
+        "img/productos/xiaomi-14t-frente.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 8,
+      "nombre": "Moto G85",
+      "marca": "Motorola",
+      "categoria": "celulares",
+      "descripcion": "Diseño delgado con acabado vegano, pantalla curva y sonido estéreo.",
+      "especificaciones": {
+        "Pantalla": "6.67\" pOLED 120 Hz",
+        "Cámara": "50 MP + 8 MP",
+        "Batería": "5000 mAh",
+        "RAM": "8 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/moto-g85-azul-cobalto.webp",
+        "img/productos/moto-g85-atras.webp",
+        "img/productos/moto-g85-frente.webp",
+        "img/productos/moto-g85-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 9,
+      "nombre": "Edge 50 Fusion",
+      "marca": "Motorola",
+      "categoria": "celulares",
+      "descripcion": "Pantalla curva, resistencia IP68 y carga TurboPower.",
+      "especificaciones": {
+        "Pantalla": "6.7\" pOLED 144 Hz",
+        "Cámara": "50 MP + 13 MP",
+        "Batería": "5000 mAh",
+        "RAM": "12 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/edge-50-fusion-rosa.webp",
+        "img/productos/edge-50-fusion-atras.webp",
+        "img/productos/edge-50-fusion-frente.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 10,
+      "nombre": "Galaxy Tab A9+",
+      "marca": "Samsung",
+      "categoria": "tablets",
+      "descripcion": "Tablet de 11\" ideal para clases, series y videollamadas.",
+      "especificaciones": {
+        "Pantalla": "11\" LCD 90 Hz",
+        "Batería": "7040 mAh",
+        "RAM": "4 GB",
+        "Conectividad": "Wi-Fi",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-tab-a9-gris.webp",
+        "img/productos/galaxy-tab-a9-frente.webp",
+        "img/productos/galaxy-tab-a9-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 11,
+      "nombre": "iPad (10.ª generación)",
+      "marca": "Apple",
+      "categoria": "tablets",
+      "descripcion": "Pantalla Liquid Retina de 10.9\", USB-C y compatible con Apple Pencil.",
+      "especificaciones": {
+        "Pantalla": "10.9\" Liquid Retina",
+        "Cámara": "12 MP",
+        "Conectividad": "Wi-Fi",
+        "Almacenamiento": "64 GB",
+        "Sistema": "iPadOS"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/ipad-10-azul.webp",
+        "img/productos/ipad-10-frente.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 12,
+      "nombre": "Cargador USB-C 25 W",
+      "marca": "Samsung",
+      "categoria": "accesorios",
+      "descripcion": "Carga súper rápida para equipos compatibles. Cable no incluido.",
+      "especificaciones": {
+        "Potencia": "25 W",
+        "Conector": "USB-C",
+        "Garantía": "6 meses"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/cargador-25w-blanco.webp",
+        "img/productos/cargador-25w-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 13,
+      "nombre": "Galaxy Buds FE",
+      "marca": "Samsung",
+      "categoria": "accesorios",
+      "descripcion": "Audífonos inalámbricos con cancelación activa de ruido.",
+      "especificaciones": {
+        "Tipo": "In-ear inalámbricos",
+        "Batería": "Hasta 21 h con estuche",
+        "Cancelación de ruido": "Sí"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-buds-fe-grafito.webp",
+        "img/productos/galaxy-buds-fe-estuche.webp",
+        "img/productos/galaxy-buds-fe-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 14,
+      "nombre": "AirPods 4",
+      "marca": "Apple",
+      "categoria": "accesorios",
+      "descripcion": "Audio personalizado, estuche USB-C y diseño rediseñado más cómodo.",
+      "especificaciones": {
+        "Tipo": "Earbuds inalámbricos",
+        "Batería": "Hasta 30 h con estuche",
+        "Conector": "USB-C"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/airpods-4-blanco.webp",
+        "img/productos/airpods-4-estuche.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 15,
+      "nombre": "Power Bank 10000 mAh",
+      "marca": "Xiaomi",
+      "categoria": "accesorios",
+      "descripcion": "Batería portátil compacta con dos salidas y carga rápida de 22.5 W.",
+      "especificaciones": {
+        "Capacidad": "10000 mAh",
+        "Salida": "22.5 W",
+        "Puertos": "USB-C + USB-A"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/power-bank-10000-negro.webp",
+        "img/productos/power-bank-10000-puertos.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 16,
+      "nombre": "Redmi Watch 5 Active",
+      "marca": "Xiaomi",
+      "categoria": "accesorios",
+      "descripcion": "Reloj inteligente con llamadas Bluetooth y hasta 18 días de batería.",
+      "especificaciones": {
+        "Pantalla": "2\" LCD",
+        "Batería": "Hasta 18 días",
+        "Resistencia": "5 ATM"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/redmi-watch-5-negro.webp",
+        "img/productos/redmi-watch-5-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 17,
+      "nombre": "Funda de silicona",
+      "marca": "Cel The End",
+      "categoria": "accesorios",
+      "descripcion": "Funda suave al tacto con interior de microfibra. Indica el modelo en la variante.",
+      "especificaciones": {
+        "Material": "Silicona + microfibra",
+        "Protección": "Bordes elevados",
+        "Garantía": "30 días"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/funda-silicona-negro.webp",
+        "img/productos/funda-silicona-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 18,
+      "nombre": "Protector de pantalla de vidrio",
+      "marca": "Cel The End",
+      "categoria": "accesorios",
+      "descripcion": "Vidrio templado 9H. Instalación gratis en cualquier sucursal.",
+      "especificaciones": {
+        "Dureza": "9H",
+        "Grosor": "0.33 mm",
+        "Instalación": "Gratis en sucursal"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-01T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/protector-vidrio-transparente.webp",
+        "img/productos/protector-vidrio-vidrio.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 19,
+      "nombre": "Galaxy S26 Ultra",
+      "marca": "Samsung",
+      "categoria": "celulares",
+      "descripcion": "El tope de gama de Samsung: pantalla de 6.9\", cámara de 200 MP con zoom óptico, S Pen integrado y Galaxy AI.",
+      "especificaciones": {
+        "Pantalla": "6.9\" Dynamic AMOLED 2X 120 Hz",
+        "Cámara": "200 MP + 50 MP + 50 MP + 10 MP",
+        "Procesador": "Snapdragon 8 Elite Gen 5",
+        "RAM": "12 GB",
+        "Extras": "S Pen · IP68",
+        "Sistema": "Android 16 · One UI 8.5"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-10T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-s26-ultra-violeta-cobalto.webp",
+        "img/productos/galaxy-s26-ultra-atras.webp",
+        "img/productos/galaxy-s26-ultra-frente.webp",
+        "img/productos/galaxy-s26-ultra-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 20,
+      "nombre": "Galaxy S26",
+      "marca": "Samsung",
+      "categoria": "celulares",
+      "descripcion": "Gama alta compacta de 6.3\" con 256 GB desde la base, IA en el dispositivo y resistencia IP68.",
+      "especificaciones": {
+        "Pantalla": "6.3\" Dynamic AMOLED 2X 120 Hz",
+        "Cámara": "50 MP + 12 MP + 10 MP",
+        "Almacenamiento": "256 / 512 GB",
+        "RAM": "12 GB",
+        "Resistencia": "IP68",
+        "Sistema": "Android 16 · One UI 8.5"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-11T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-s26-negro.webp",
+        "img/productos/galaxy-s26-atras.webp",
+        "img/productos/galaxy-s26-frente.webp",
+        "img/productos/galaxy-s26-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 21,
+      "nombre": "Galaxy A57 5G",
+      "marca": "Samsung",
+      "categoria": "celulares",
+      "descripcion": "Gama media premium con marco de metal, pantalla de 6.7\", Nightography y seis años de actualizaciones.",
+      "especificaciones": {
+        "Pantalla": "6.7\" FHD+ Super AMOLED 120 Hz",
+        "Cámara": "50 MP + 12 MP + 5 MP",
+        "Almacenamiento": "256 GB",
+        "RAM": "8 GB",
+        "Resistencia": "IP68",
+        "Sistema": "Android 16 · One UI 8.5"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-12T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-a57-5g-azul-marino.webp",
+        "img/productos/galaxy-a57-5g-atras.webp",
+        "img/productos/galaxy-a57-5g-frente.webp",
+        "img/productos/galaxy-a57-5g-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 22,
+      "nombre": "Galaxy A37 5G",
+      "marca": "Samsung",
+      "categoria": "celulares",
+      "descripcion": "El Galaxy A más equilibrado: pantalla grande, buena batería e IP68 a un precio accesible.",
+      "especificaciones": {
+        "Pantalla": "6.7\" FHD+ Super AMOLED 120 Hz",
+        "Cámara": "50 MP + 8 MP + 5 MP",
+        "Almacenamiento": "128 / 256 GB",
+        "RAM": "6 / 8 GB",
+        "Resistencia": "IP68",
+        "Sistema": "Android 16"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-13T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-a37-5g-lavanda.webp",
+        "img/productos/galaxy-a37-5g-atras.webp",
+        "img/productos/galaxy-a37-5g-frente.webp",
+        "img/productos/galaxy-a37-5g-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 23,
+      "nombre": "iPhone 18 Pro",
+      "marca": "Apple",
+      "categoria": "celulares",
+      "descripcion": "Chip A20 Pro de 2 nm, el sistema de cámaras Pro más avanzado de Apple y más batería que nunca.",
+      "especificaciones": {
+        "Pantalla": "6.3\" Super Retina XDR ProMotion",
+        "Cámara": "Triple 48 MP (principal, ultra gran angular y teleobjetivo)",
+        "Procesador": "A20 Pro",
+        "Almacenamiento": "256 / 512 GB",
+        "Sistema": "iOS 27"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-14T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/iphone-18-pro-burgundy.webp",
+        "img/productos/iphone-18-pro-atras.webp",
+        "img/productos/iphone-18-pro-frente.webp",
+        "img/productos/iphone-18-pro-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 24,
+      "nombre": "iPhone 18 Pro Max",
+      "marca": "Apple",
+      "categoria": "celulares",
+      "descripcion": "La pantalla más grande del iPhone con la mejor autonomía de la línea y chip A20 Pro.",
+      "especificaciones": {
+        "Pantalla": "6.9\" Super Retina XDR ProMotion",
+        "Cámara": "Triple 48 MP (principal, ultra gran angular y teleobjetivo)",
+        "Procesador": "A20 Pro",
+        "Almacenamiento": "256 / 512 GB",
+        "Sistema": "iOS 27"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-15T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/iphone-18-pro-max-negro.webp",
+        "img/productos/iphone-18-pro-max-atras.webp",
+        "img/productos/iphone-18-pro-max-frente.webp",
+        "img/productos/iphone-18-pro-max-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 25,
+      "nombre": "iPhone 17",
+      "marca": "Apple",
+      "categoria": "celulares",
+      "descripcion": "Pantalla ProMotion de 6.3\", cámara Fusion de 48 MP y 256 GB de almacenamiento desde la base.",
+      "especificaciones": {
+        "Pantalla": "6.3\" Super Retina XDR ProMotion",
+        "Cámara": "48 MP Fusion + 48 MP ultra gran angular",
+        "Procesador": "A19",
+        "Almacenamiento": "256 / 512 GB",
+        "Sistema": "iOS 27"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-16T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/iphone-17-lavanda.webp",
+        "img/productos/iphone-17-atras.webp",
+        "img/productos/iphone-17-frente.webp",
+        "img/productos/iphone-17-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 26,
+      "nombre": "iPhone Air",
+      "marca": "Apple",
+      "categoria": "celulares",
+      "descripcion": "El iPhone más delgado: 5.6 mm, 165 g, pantalla de 6.5\" y chip A19 Pro.",
+      "especificaciones": {
+        "Pantalla": "6.5\" Super Retina XDR ProMotion",
+        "Grosor y peso": "5.64 mm · 165 g",
+        "Cámara": "48 MP Fusion",
+        "Procesador": "A19 Pro",
+        "Almacenamiento": "256 / 512 GB",
+        "Sistema": "iOS 27"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-17T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/iphone-air-azul-cielo.webp",
+        "img/productos/iphone-air-atras.webp",
+        "img/productos/iphone-air-frente.webp",
+        "img/productos/iphone-air-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 27,
+      "nombre": "Redmi Note 15 Pro 5G",
+      "marca": "Xiaomi",
+      "categoria": "celulares",
+      "descripcion": "Batería enorme, pantalla AMOLED brillante y carga rápida a precio de gama media.",
+      "especificaciones": {
+        "Pantalla": "AMOLED 120 Hz",
+        "Batería": "6 500 mAh",
+        "Almacenamiento": "256 GB",
+        "RAM": "8 GB",
+        "Sistema": "Android 16 · HyperOS"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-18T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/redmi-note-15-pro-5g-negro.webp",
+        "img/productos/redmi-note-15-pro-5g-atras.webp",
+        "img/productos/redmi-note-15-pro-5g-frente.webp",
+        "img/productos/redmi-note-15-pro-5g-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 28,
+      "nombre": "Redmi Note 15 Pro+ 5G",
+      "marca": "Xiaomi",
+      "categoria": "celulares",
+      "descripcion": "Cámara de 200 MP, carga ultrarrápida y diseño resistente. Lo mejor de la serie Redmi Note.",
+      "especificaciones": {
+        "Pantalla": "6.83\" AMOLED 1.5K 120 Hz",
+        "Cámara": "200 MP + 8 MP",
+        "Batería": "6 500 mAh",
+        "Almacenamiento": "256 / 512 GB",
+        "RAM": "8 / 12 GB",
+        "Sistema": "Android 16 · HyperOS"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-19T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/redmi-note-15-pro-plus-5g-azul-glaciar.webp",
+        "img/productos/redmi-note-15-pro-plus-5g-atras.webp",
+        "img/productos/redmi-note-15-pro-plus-5g-frente.webp",
+        "img/productos/redmi-note-15-pro-plus-5g-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 29,
+      "nombre": "Xiaomi 17T Pro",
+      "marca": "Xiaomi",
+      "categoria": "celulares",
+      "descripcion": "Cámaras Leica con teleobjetivo 5x, batería de 7 000 mAh y carga de 100 W.",
+      "especificaciones": {
+        "Pantalla": "6.83\" AMOLED 1.5K 144 Hz",
+        "Cámara": "50 MP Leica + 50 MP 5x + 12 MP",
+        "Procesador": "Dimensity 9500",
+        "Batería": "7 000 mAh · 100 W",
+        "RAM": "12 GB",
+        "Sistema": "Android 16 · HyperOS"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-20T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/xiaomi-17t-pro-azul-profundo.webp",
+        "img/productos/xiaomi-17t-pro-atras.webp",
+        "img/productos/xiaomi-17t-pro-frente.webp",
+        "img/productos/xiaomi-17t-pro-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 30,
+      "nombre": "Motorola Razr 70",
+      "marca": "Motorola",
+      "categoria": "celulares",
+      "descripcion": "Plegable tipo concha con pantalla externa grande, cámaras de 50 MP y bisagra de titanio.",
+      "especificaciones": {
+        "Pantalla interna": "pOLED plegable",
+        "Pantalla externa": "pOLED táctil",
+        "Cámara": "50 MP + 50 MP",
+        "Almacenamiento": "256 GB",
+        "Sistema": "Android 16"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-21T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/motorola-razr-70-hematita.webp",
+        "img/productos/motorola-razr-70-cerrado.webp",
+        "img/productos/motorola-razr-70-frente.webp",
+        "img/productos/motorola-razr-70-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 31,
+      "nombre": "Moto G Stylus 2026",
+      "marca": "Motorola",
+      "categoria": "celulares",
+      "descripcion": "Con lápiz stylus activo integrado para tomar notas y dibujar, batería más grande y pantalla brillante.",
+      "especificaciones": {
+        "Extras": "Lápiz stylus activo integrado",
+        "Cámara": "50 MP",
+        "Almacenamiento": "256 GB",
+        "Sistema": "Android 16"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-22T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/moto-g-stylus-2026-azul-cobalto.webp",
+        "img/productos/moto-g-stylus-2026-atras.webp",
+        "img/productos/moto-g-stylus-2026-frente.webp",
+        "img/productos/moto-g-stylus-2026-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    },
+    {
+      "id": 32,
+      "nombre": "iPad (A16)",
+      "marca": "Apple",
+      "categoria": "tablets",
+      "descripcion": "El iPad de todos los días con chip A16, pantalla Liquid Retina de 11\" y 128 GB.",
+      "especificaciones": {
+        "Pantalla": "11\" Liquid Retina",
+        "Procesador": "A16",
+        "Almacenamiento": "128 / 256 GB",
+        "Conectividad": "Wi-Fi 6",
+        "Sistema": "iPadOS"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-23T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/ipad-a16-azul.webp",
+        "img/productos/ipad-a16-frente.webp",
+        "img/productos/ipad-a16-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 33,
+      "nombre": "Galaxy Tab S10 FE",
+      "marca": "Samsung",
+      "categoria": "tablets",
+      "descripcion": "Tablet de 10.9\" con S Pen incluido, resistente al agua y perfecta para estudiar.",
+      "especificaciones": {
+        "Pantalla": "10.9\" LCD 90 Hz",
+        "Extras": "S Pen incluido · IP68",
+        "Almacenamiento": "128 GB",
+        "RAM": "8 GB",
+        "Sistema": "Android"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-24T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-tab-s10-fe-gris.webp",
+        "img/productos/galaxy-tab-s10-fe-frente.webp",
+        "img/productos/galaxy-tab-s10-fe-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 34,
+      "nombre": "Galaxy Buds4 Pro",
+      "marca": "Samsung",
+      "categoria": "accesorios",
+      "descripcion": "Audífonos con cancelación de ruido inteligente, sonido Hi-Fi y control con gestos de la cabeza.",
+      "especificaciones": {
+        "Cancelación de ruido": "Sí, adaptativa",
+        "Batería": "Hasta 30 h con estuche",
+        "Resistencia": "IP57",
+        "Conexión": "Bluetooth 5.4"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-25T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-buds4-pro-blanco.webp",
+        "img/productos/galaxy-buds4-pro-estuche.webp",
+        "img/productos/galaxy-buds4-pro-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 35,
+      "nombre": "Galaxy Buds4",
+      "marca": "Samsung",
+      "categoria": "accesorios",
+      "descripcion": "Audífonos ligeros con acabado mate, buen sonido y estuche compacto.",
+      "especificaciones": {
+        "Cancelación de ruido": "Sí",
+        "Batería": "Hasta 30 h con estuche",
+        "Conexión": "Bluetooth 5.4"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-26T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/galaxy-buds4-blanco.webp",
+        "img/productos/galaxy-buds4-estuche.webp",
+        "img/productos/galaxy-buds4-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 36,
+      "nombre": "AirPods Pro 3",
+      "marca": "Apple",
+      "categoria": "accesorios",
+      "descripcion": "Cancelación activa de ruido de nueva generación, audio espacial y sensor de ritmo cardiaco.",
+      "especificaciones": {
+        "Cancelación de ruido": "Activa · Modo Ambiente",
+        "Batería": "Hasta 8 h por carga",
+        "Resistencia": "IP57",
+        "Estuche": "USB-C · MagSafe"
+      },
+      "destacado": true,
+      "activo": true,
+      "fechaCreacion": "2026-11-27T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/airpods-pro-3-blanco.webp",
+        "img/productos/airpods-pro-3-estuche.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 37,
+      "nombre": "Cargador inalámbrico 15 W",
+      "marca": "Cel The End",
+      "categoria": "accesorios",
+      "descripcion": "Base de carga inalámbrica compatible con iPhone y Android. Incluye cable USB-C.",
+      "especificaciones": {
+        "Potencia": "15 W",
+        "Compatibilidad": "Qi / Qi2",
+        "Conector": "USB-C",
+        "Garantía": "6 meses"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-28T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/cargador-inalambrico-15-w-blanco.webp",
+        "img/productos/cargador-inalambrico-15-w-base.webp",
+        "img/productos/cargador-inalambrico-15-w-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 38,
+      "nombre": "Cable USB-C a USB-C trenzado 1 m",
+      "marca": "Cel The End",
+      "categoria": "accesorios",
+      "descripcion": "Cable trenzado resistente con carga rápida de hasta 60 W y transferencia de datos.",
+      "especificaciones": {
+        "Largo": "1 m",
+        "Potencia": "Hasta 60 W",
+        "Material": "Nylon trenzado",
+        "Garantía": "6 meses"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-29T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/cable-usb-c-a-usb-c-trenzado-1-m-negro.webp",
+        "img/productos/cable-usb-c-a-usb-c-trenzado-1-m-colores.webp"
+      ],
+      "vendedorId": null,
+      "vendedorNombre": null
+    },
+    {
+      "id": 39,
+      "nombre": "Xiaomi Watch S5",
+      "marca": "Xiaomi",
+      "categoria": "accesorios",
+      "descripcion": "Reloj inteligente redondo con pantalla AMOLED, GPS y hasta dos semanas de batería.",
+      "especificaciones": {
+        "Pantalla": "AMOLED 46 mm",
+        "Batería": "Hasta 14 días",
+        "Sensores": "Ritmo cardiaco · SpO2 · GPS",
+        "Resistencia": "5 ATM"
+      },
+      "destacado": false,
+      "activo": true,
+      "fechaCreacion": "2026-11-29T10:00:00.000Z",
+      "imagenes": [
+        "img/productos/xiaomi-watch-s5-negro.webp",
+        "img/productos/xiaomi-watch-s5-colores.webp"
+      ],
+      "vendedorId": 2,
+      "vendedorNombre": "Laura Méndez"
+    }
+  ],
+  "variantes": [
+    {
+      "id": 1,
+      "productoId": 1,
+      "nombre": "128 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1f2230",
+      "almacenamiento": "128 GB",
+      "precio": 54900,
+      "stock": 6,
+      "sku": "SAM-001-001",
+      "imagen": "img/productos/galaxy-s25-negro.webp"
+    },
+    {
+      "id": 2,
+      "productoId": 1,
+      "nombre": "256 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1f2230",
+      "almacenamiento": "256 GB",
+      "precio": 59900,
+      "stock": 4,
+      "sku": "SAM-001-002",
+      "imagen": "img/productos/galaxy-s25-negro.webp"
+    },
+    {
+      "id": 3,
+      "productoId": 1,
+      "nombre": "256 GB · Azul hielo",
+      "color": "Azul hielo",
+      "colorHex": "#9fc3e6",
+      "almacenamiento": "256 GB",
+      "precio": 59900,
+      "stock": 3,
+      "sku": "SAM-001-003",
+      "imagen": "img/productos/galaxy-s25-azul-hielo.webp"
+    },
+    {
+      "id": 4,
+      "productoId": 2,
+      "nombre": "128 GB · Grafito",
+      "color": "Grafito",
+      "colorHex": "#3a3d45",
+      "almacenamiento": "128 GB",
+      "precio": 24900,
+      "stock": 10,
+      "sku": "SAM-002-004",
+      "imagen": "img/productos/galaxy-a56-grafito.webp"
+    },
+    {
+      "id": 5,
+      "productoId": 2,
+      "nombre": "256 GB · Lila",
+      "color": "Lila",
+      "colorHex": "#c7b6e8",
+      "almacenamiento": "256 GB",
+      "precio": 28900,
+      "stock": 5,
+      "sku": "SAM-002-005",
+      "imagen": "img/productos/galaxy-a56-lila.webp"
+    },
+    {
+      "id": 6,
+      "productoId": 3,
+      "nombre": "128 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#22242b",
+      "almacenamiento": "128 GB",
+      "precio": 10900,
+      "stock": 15,
+      "sku": "SAM-003-006",
+      "imagen": "img/productos/galaxy-a16-negro.webp"
+    },
+    {
+      "id": 7,
+      "productoId": 3,
+      "nombre": "128 GB · Verde",
+      "color": "Verde",
+      "colorHex": "#a9c9b3",
+      "almacenamiento": "128 GB",
+      "precio": 10900,
+      "stock": 8,
+      "sku": "SAM-003-007",
+      "imagen": "img/productos/galaxy-a16-verde.webp"
+    },
+    {
+      "id": 8,
+      "productoId": 4,
+      "nombre": "128 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#2b2b2e",
+      "almacenamiento": "128 GB",
+      "precio": 58900,
+      "stock": 5,
+      "sku": "APP-004-008",
+      "imagen": "img/productos/iphone-16-negro.webp"
+    },
+    {
+      "id": 9,
+      "productoId": 4,
+      "nombre": "128 GB · Ultramar",
+      "color": "Ultramar",
+      "colorHex": "#5a6fd6",
+      "almacenamiento": "128 GB",
+      "precio": 58900,
+      "stock": 2,
+      "sku": "APP-004-009",
+      "imagen": "img/productos/iphone-16-ultramar.webp"
+    },
+    {
+      "id": 10,
+      "productoId": 4,
+      "nombre": "256 GB · Blanco",
+      "color": "Blanco",
+      "colorHex": "#ececec",
+      "almacenamiento": "256 GB",
+      "precio": 65900,
+      "stock": 3,
+      "sku": "APP-004-010",
+      "imagen": "img/productos/iphone-16-blanco.webp"
+    },
+    {
+      "id": 11,
+      "productoId": 5,
+      "nombre": "128 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#2b2b2e",
+      "almacenamiento": "128 GB",
+      "precio": 47900,
+      "stock": 4,
+      "sku": "APP-005-011",
+      "imagen": "img/productos/iphone-15-negro.webp"
+    },
+    {
+      "id": 12,
+      "productoId": 5,
+      "nombre": "128 GB · Rosado",
+      "color": "Rosado",
+      "colorHex": "#f2c9d4",
+      "almacenamiento": "128 GB",
+      "precio": 47900,
+      "stock": 0,
+      "sku": "APP-005-012",
+      "imagen": "img/productos/iphone-15-rosado.webp"
+    },
+    {
+      "id": 13,
+      "productoId": 6,
+      "nombre": "128 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1d1f24",
+      "almacenamiento": "128 GB",
+      "precio": 12900,
+      "stock": 20,
+      "sku": "XIA-006-013",
+      "imagen": "img/productos/redmi-note-14-negro.webp"
+    },
+    {
+      "id": 14,
+      "productoId": 6,
+      "nombre": "256 GB · Azul",
+      "color": "Azul",
+      "colorHex": "#4d78c9",
+      "almacenamiento": "256 GB",
+      "precio": 14900,
+      "stock": 12,
+      "sku": "XIA-006-014",
+      "imagen": "img/productos/redmi-note-14-azul.webp"
+    },
+    {
+      "id": 15,
+      "productoId": 7,
+      "nombre": "256 GB · Gris titanio",
+      "color": "Gris titanio",
+      "colorHex": "#7c7f86",
+      "almacenamiento": "256 GB",
+      "precio": 32900,
+      "stock": 6,
+      "sku": "XIA-007-015",
+      "imagen": "img/productos/xiaomi-14t-gris-titanio.webp"
+    },
+    {
+      "id": 16,
+      "productoId": 8,
+      "nombre": "256 GB · Azul cobalto",
+      "color": "Azul cobalto",
+      "colorHex": "#2f4fa2",
+      "almacenamiento": "256 GB",
+      "precio": 16900,
+      "stock": 9,
+      "sku": "MOT-008-016",
+      "imagen": "img/productos/moto-g85-azul-cobalto.webp"
+    },
+    {
+      "id": 17,
+      "productoId": 8,
+      "nombre": "256 GB · Verde olivo",
+      "color": "Verde olivo",
+      "colorHex": "#6d7a4f",
+      "almacenamiento": "256 GB",
+      "precio": 16900,
+      "stock": 4,
+      "sku": "MOT-008-017",
+      "imagen": "img/productos/moto-g85-verde-olivo.webp"
+    },
+    {
+      "id": 18,
+      "productoId": 9,
+      "nombre": "256 GB · Rosa",
+      "color": "Rosa",
+      "colorHex": "#e7a6b3",
+      "almacenamiento": "256 GB",
+      "precio": 22900,
+      "stock": 3,
+      "sku": "MOT-009-018",
+      "imagen": "img/productos/edge-50-fusion-rosa.webp"
+    },
+    {
+      "id": 19,
+      "productoId": 10,
+      "nombre": "64 GB · Gris",
+      "color": "Gris",
+      "colorHex": "#8a8d93",
+      "almacenamiento": "64 GB",
+      "precio": 13900,
+      "stock": 7,
+      "sku": "SAM-010-019",
+      "imagen": "img/productos/galaxy-tab-a9-gris.webp"
+    },
+    {
+      "id": 20,
+      "productoId": 10,
+      "nombre": "128 GB · Plata",
+      "color": "Plata",
+      "colorHex": "#c9cbd0",
+      "almacenamiento": "128 GB",
+      "precio": 15900,
+      "stock": 5,
+      "sku": "SAM-010-020",
+      "imagen": "img/productos/galaxy-tab-a9-plata.webp"
+    },
+    {
+      "id": 21,
+      "productoId": 11,
+      "nombre": "64 GB · Azul",
+      "color": "Azul",
+      "colorHex": "#7da7d9",
+      "almacenamiento": "64 GB",
+      "precio": 27900,
+      "stock": 4,
+      "sku": "APP-011-021",
+      "imagen": "img/productos/ipad-10-azul.webp"
+    },
+    {
+      "id": 22,
+      "productoId": 12,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f1f1f1",
+      "almacenamiento": null,
+      "precio": 1450,
+      "stock": 30,
+      "sku": "SAM-012-022",
+      "imagen": "img/productos/cargador-25w-blanco.webp"
+    },
+    {
+      "id": 23,
+      "productoId": 12,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#25262b",
+      "almacenamiento": null,
+      "precio": 1450,
+      "stock": 25,
+      "sku": "SAM-012-023",
+      "imagen": "img/productos/cargador-25w-negro.webp"
+    },
+    {
+      "id": 24,
+      "productoId": 13,
+      "nombre": "Grafito",
+      "color": "Grafito",
+      "colorHex": "#3a3d45",
+      "almacenamiento": null,
+      "precio": 4900,
+      "stock": 8,
+      "sku": "SAM-013-024",
+      "imagen": "img/productos/galaxy-buds-fe-grafito.webp"
+    },
+    {
+      "id": 25,
+      "productoId": 13,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f3f3f3",
+      "almacenamiento": null,
+      "precio": 4900,
+      "stock": 6,
+      "sku": "SAM-013-025",
+      "imagen": "img/productos/galaxy-buds-fe-blanco.webp"
+    },
+    {
+      "id": 26,
+      "productoId": 14,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f7f7f7",
+      "almacenamiento": null,
+      "precio": 9900,
+      "stock": 5,
+      "sku": "APP-014-026",
+      "imagen": "img/productos/airpods-4-blanco.webp"
+    },
+    {
+      "id": 27,
+      "productoId": 15,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#26272c",
+      "almacenamiento": null,
+      "precio": 1850,
+      "stock": 18,
+      "sku": "XIA-015-027",
+      "imagen": "img/productos/power-bank-10000-negro.webp"
+    },
+    {
+      "id": 28,
+      "productoId": 16,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#222",
+      "almacenamiento": null,
+      "precio": 2900,
+      "stock": 10,
+      "sku": "XIA-016-028",
+      "imagen": "img/productos/redmi-watch-5-negro.webp"
+    },
+    {
+      "id": 29,
+      "productoId": 16,
+      "nombre": "Plata",
+      "color": "Plata",
+      "colorHex": "#c9cbd0",
+      "almacenamiento": null,
+      "precio": 2900,
+      "stock": 6,
+      "sku": "XIA-016-029",
+      "imagen": "img/productos/redmi-watch-5-plata.webp"
+    },
+    {
+      "id": 30,
+      "productoId": 17,
+      "nombre": "Para iPhone 16 · Negro",
+      "color": "Negro",
+      "colorHex": "#26272c",
+      "almacenamiento": null,
+      "precio": 650,
+      "stock": 20,
+      "sku": "CEL-017-030",
+      "imagen": "img/productos/funda-silicona-negro.webp"
+    },
+    {
+      "id": 31,
+      "productoId": 17,
+      "nombre": "Para Galaxy S25 · Azul",
+      "color": "Azul",
+      "colorHex": "#4d78c9",
+      "almacenamiento": null,
+      "precio": 650,
+      "stock": 15,
+      "sku": "CEL-017-031",
+      "imagen": "img/productos/funda-silicona-azul.webp"
+    },
+    {
+      "id": 32,
+      "productoId": 17,
+      "nombre": "Para Redmi Note 14 · Rojo",
+      "color": "Rojo",
+      "colorHex": "#d24b4b",
+      "almacenamiento": null,
+      "precio": 550,
+      "stock": 12,
+      "sku": "CEL-017-032",
+      "imagen": "img/productos/funda-silicona-rojo.webp"
+    },
+    {
+      "id": 33,
+      "productoId": 18,
+      "nombre": "Para iPhone 16",
+      "color": "Transparente",
+      "colorHex": "#d9ecf7",
+      "almacenamiento": null,
+      "precio": 450,
+      "stock": 40,
+      "sku": "CEL-018-033",
+      "imagen": "img/productos/protector-vidrio-transparente.webp"
+    },
+    {
+      "id": 34,
+      "productoId": 18,
+      "nombre": "Para Galaxy S25",
+      "color": "Transparente",
+      "colorHex": "#d9ecf7",
+      "almacenamiento": null,
+      "precio": 450,
+      "stock": 35,
+      "sku": "CEL-018-034",
+      "imagen": "img/productos/protector-vidrio-transparente.webp"
+    },
+    {
+      "id": 35,
+      "productoId": 18,
+      "nombre": "Para Galaxy A56",
+      "color": "Transparente",
+      "colorHex": "#d9ecf7",
+      "almacenamiento": null,
+      "precio": 400,
+      "stock": 30,
+      "sku": "CEL-018-035",
+      "imagen": "img/productos/protector-vidrio-transparente.webp"
+    },
+    {
+      "id": 36,
+      "productoId": 19,
+      "nombre": "256 GB · Violeta cobalto",
+      "color": "Violeta cobalto",
+      "colorHex": "#4b3f8f",
+      "almacenamiento": "256 GB",
+      "precio": 84900,
+      "stock": 6,
+      "sku": "SAM-019-036",
+      "imagen": "img/productos/galaxy-s26-ultra-violeta-cobalto.webp"
+    },
+    {
+      "id": 37,
+      "productoId": 19,
+      "nombre": "256 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1d1e22",
+      "almacenamiento": "256 GB",
+      "precio": 84900,
+      "stock": 8,
+      "sku": "SAM-019-037",
+      "imagen": "img/productos/galaxy-s26-ultra-negro.webp"
+    },
+    {
+      "id": 38,
+      "productoId": 19,
+      "nombre": "512 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1d1e22",
+      "almacenamiento": "512 GB",
+      "precio": 94900,
+      "stock": 4,
+      "sku": "SAM-019-038",
+      "imagen": "img/productos/galaxy-s26-ultra-negro.webp"
+    },
+    {
+      "id": 39,
+      "productoId": 19,
+      "nombre": "256 GB · Azul cielo",
+      "color": "Azul cielo",
+      "colorHex": "#a9c7e8",
+      "almacenamiento": "256 GB",
+      "precio": 84900,
+      "stock": 3,
+      "sku": "SAM-019-039",
+      "imagen": "img/productos/galaxy-s26-ultra-azul-cielo.webp"
+    },
+    {
+      "id": 40,
+      "productoId": 20,
+      "nombre": "256 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1f2024",
+      "almacenamiento": "256 GB",
+      "precio": 58900,
+      "stock": 7,
+      "sku": "SAM-020-040",
+      "imagen": "img/productos/galaxy-s26-negro.webp"
+    },
+    {
+      "id": 41,
+      "productoId": 20,
+      "nombre": "256 GB · Blanco",
+      "color": "Blanco",
+      "colorHex": "#ecebe8",
+      "almacenamiento": "256 GB",
+      "precio": 58900,
+      "stock": 5,
+      "sku": "SAM-020-041",
+      "imagen": "img/productos/galaxy-s26-blanco.webp"
+    },
+    {
+      "id": 42,
+      "productoId": 20,
+      "nombre": "512 GB · Azul cielo",
+      "color": "Azul cielo",
+      "colorHex": "#a9c7e8",
+      "almacenamiento": "512 GB",
+      "precio": 66900,
+      "stock": 3,
+      "sku": "SAM-020-042",
+      "imagen": "img/productos/galaxy-s26-azul-cielo.webp"
+    },
+    {
+      "id": 43,
+      "productoId": 21,
+      "nombre": "256 GB · Azul marino",
+      "color": "Azul marino",
+      "colorHex": "#26355c",
+      "almacenamiento": "256 GB",
+      "precio": 33900,
+      "stock": 9,
+      "sku": "SAM-021-043",
+      "imagen": "img/productos/galaxy-a57-5g-azul-marino.webp"
+    },
+    {
+      "id": 44,
+      "productoId": 21,
+      "nombre": "256 GB · Lila",
+      "color": "Lila",
+      "colorHex": "#c5b6e6",
+      "almacenamiento": "256 GB",
+      "precio": 33900,
+      "stock": 6,
+      "sku": "SAM-021-044",
+      "imagen": "img/productos/galaxy-a57-5g-lila.webp"
+    },
+    {
+      "id": 45,
+      "productoId": 21,
+      "nombre": "256 GB · Azul hielo",
+      "color": "Azul hielo",
+      "colorHex": "#bcd8ea",
+      "almacenamiento": "256 GB",
+      "precio": 33900,
+      "stock": 4,
+      "sku": "SAM-021-045",
+      "imagen": "img/productos/galaxy-a57-5g-azul-hielo.webp"
+    },
+    {
+      "id": 46,
+      "productoId": 21,
+      "nombre": "256 GB · Gris",
+      "color": "Gris",
+      "colorHex": "#7d8188",
+      "almacenamiento": "256 GB",
+      "precio": 33900,
+      "stock": 5,
+      "sku": "SAM-021-046",
+      "imagen": "img/productos/galaxy-a57-5g-gris.webp"
+    },
+    {
+      "id": 47,
+      "productoId": 22,
+      "nombre": "128 GB · Lavanda",
+      "color": "Lavanda",
+      "colorHex": "#b9a8e0",
+      "almacenamiento": "128 GB",
+      "precio": 23900,
+      "stock": 10,
+      "sku": "SAM-022-047",
+      "imagen": "img/productos/galaxy-a37-5g-lavanda.webp"
+    },
+    {
+      "id": 48,
+      "productoId": 22,
+      "nombre": "128 GB · Carbón",
+      "color": "Carbón",
+      "colorHex": "#33353b",
+      "almacenamiento": "128 GB",
+      "precio": 23900,
+      "stock": 8,
+      "sku": "SAM-022-048",
+      "imagen": "img/productos/galaxy-a37-5g-carbon.webp"
+    },
+    {
+      "id": 49,
+      "productoId": 22,
+      "nombre": "256 GB · Gris verde",
+      "color": "Gris verde",
+      "colorHex": "#a3b3a0",
+      "almacenamiento": "256 GB",
+      "precio": 27900,
+      "stock": 4,
+      "sku": "SAM-022-049",
+      "imagen": "img/productos/galaxy-a37-5g-gris-verde.webp"
+    },
+    {
+      "id": 50,
+      "productoId": 22,
+      "nombre": "256 GB · Blanco",
+      "color": "Blanco",
+      "colorHex": "#eeeeee",
+      "almacenamiento": "256 GB",
+      "precio": 27900,
+      "stock": 3,
+      "sku": "SAM-022-050",
+      "imagen": "img/productos/galaxy-a37-5g-blanco.webp"
+    },
+    {
+      "id": 51,
+      "productoId": 23,
+      "nombre": "256 GB · Burgundy",
+      "color": "Burgundy",
+      "colorHex": "#6e1f2f",
+      "almacenamiento": "256 GB",
+      "precio": 79900,
+      "stock": 5,
+      "sku": "APP-023-051",
+      "imagen": "img/productos/iphone-18-pro-burgundy.webp"
+    },
+    {
+      "id": 52,
+      "productoId": 23,
+      "nombre": "256 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#2a2b2f",
+      "almacenamiento": "256 GB",
+      "precio": 79900,
+      "stock": 6,
+      "sku": "APP-023-052",
+      "imagen": "img/productos/iphone-18-pro-negro.webp"
+    },
+    {
+      "id": 53,
+      "productoId": 23,
+      "nombre": "512 GB · Plata",
+      "color": "Plata",
+      "colorHex": "#e3e4e6",
+      "almacenamiento": "512 GB",
+      "precio": 92900,
+      "stock": 3,
+      "sku": "APP-023-053",
+      "imagen": "img/productos/iphone-18-pro-plata.webp"
+    },
+    {
+      "id": 54,
+      "productoId": 23,
+      "nombre": "256 GB · Glacier",
+      "color": "Glacier",
+      "colorHex": "#cfe3ee",
+      "almacenamiento": "256 GB",
+      "precio": 79900,
+      "stock": 2,
+      "sku": "APP-023-054",
+      "imagen": "img/productos/iphone-18-pro-glacier.webp"
+    },
+    {
+      "id": 55,
+      "productoId": 24,
+      "nombre": "256 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#2a2b2f",
+      "almacenamiento": "256 GB",
+      "precio": 87900,
+      "stock": 4,
+      "sku": "APP-024-055",
+      "imagen": "img/productos/iphone-18-pro-max-negro.webp"
+    },
+    {
+      "id": 56,
+      "productoId": 24,
+      "nombre": "256 GB · Plata",
+      "color": "Plata",
+      "colorHex": "#e3e4e6",
+      "almacenamiento": "256 GB",
+      "precio": 87900,
+      "stock": 3,
+      "sku": "APP-024-056",
+      "imagen": "img/productos/iphone-18-pro-max-plata.webp"
+    },
+    {
+      "id": 57,
+      "productoId": 24,
+      "nombre": "512 GB · Glacier",
+      "color": "Glacier",
+      "colorHex": "#cfe3ee",
+      "almacenamiento": "512 GB",
+      "precio": 99900,
+      "stock": 2,
+      "sku": "APP-024-057",
+      "imagen": "img/productos/iphone-18-pro-max-glacier.webp"
+    },
+    {
+      "id": 58,
+      "productoId": 24,
+      "nombre": "256 GB · Burgundy",
+      "color": "Burgundy",
+      "colorHex": "#6e1f2f",
+      "almacenamiento": "256 GB",
+      "precio": 87900,
+      "stock": 3,
+      "sku": "APP-024-058",
+      "imagen": "img/productos/iphone-18-pro-max-burgundy.webp"
+    },
+    {
+      "id": 59,
+      "productoId": 25,
+      "nombre": "256 GB · Lavanda",
+      "color": "Lavanda",
+      "colorHex": "#c6b9df",
+      "almacenamiento": "256 GB",
+      "precio": 51900,
+      "stock": 7,
+      "sku": "APP-025-059",
+      "imagen": "img/productos/iphone-17-lavanda.webp"
+    },
+    {
+      "id": 60,
+      "productoId": 25,
+      "nombre": "256 GB · Salvia",
+      "color": "Salvia",
+      "colorHex": "#a9b79c",
+      "almacenamiento": "256 GB",
+      "precio": 51900,
+      "stock": 5,
+      "sku": "APP-025-060",
+      "imagen": "img/productos/iphone-17-salvia.webp"
+    },
+    {
+      "id": 61,
+      "productoId": 25,
+      "nombre": "256 GB · Azul neblina",
+      "color": "Azul neblina",
+      "colorHex": "#9fb6cf",
+      "almacenamiento": "256 GB",
+      "precio": 51900,
+      "stock": 6,
+      "sku": "APP-025-061",
+      "imagen": "img/productos/iphone-17-azul-neblina.webp"
+    },
+    {
+      "id": 62,
+      "productoId": 25,
+      "nombre": "512 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#2b2b2e",
+      "almacenamiento": "512 GB",
+      "precio": 63900,
+      "stock": 3,
+      "sku": "APP-025-062",
+      "imagen": "img/productos/iphone-17-negro.webp"
+    },
+    {
+      "id": 63,
+      "productoId": 25,
+      "nombre": "256 GB · Blanco",
+      "color": "Blanco",
+      "colorHex": "#efefef",
+      "almacenamiento": "256 GB",
+      "precio": 51900,
+      "stock": 4,
+      "sku": "APP-025-063",
+      "imagen": "img/productos/iphone-17-blanco.webp"
+    },
+    {
+      "id": 64,
+      "productoId": 26,
+      "nombre": "256 GB · Azul cielo",
+      "color": "Azul cielo",
+      "colorHex": "#b9d3ea",
+      "almacenamiento": "256 GB",
+      "precio": 64900,
+      "stock": 4,
+      "sku": "APP-026-064",
+      "imagen": "img/productos/iphone-air-azul-cielo.webp"
+    },
+    {
+      "id": 65,
+      "productoId": 26,
+      "nombre": "256 GB · Oro claro",
+      "color": "Oro claro",
+      "colorHex": "#e9dcc0",
+      "almacenamiento": "256 GB",
+      "precio": 64900,
+      "stock": 3,
+      "sku": "APP-026-065",
+      "imagen": "img/productos/iphone-air-oro-claro.webp"
+    },
+    {
+      "id": 66,
+      "productoId": 26,
+      "nombre": "512 GB · Blanco nube",
+      "color": "Blanco nube",
+      "colorHex": "#f1f1ef",
+      "almacenamiento": "512 GB",
+      "precio": 76900,
+      "stock": 2,
+      "sku": "APP-026-066",
+      "imagen": "img/productos/iphone-air-blanco-nube.webp"
+    },
+    {
+      "id": 67,
+      "productoId": 26,
+      "nombre": "256 GB · Negro espacial",
+      "color": "Negro espacial",
+      "colorHex": "#222326",
+      "almacenamiento": "256 GB",
+      "precio": 64900,
+      "stock": 5,
+      "sku": "APP-026-067",
+      "imagen": "img/productos/iphone-air-negro-espacial.webp"
+    },
+    {
+      "id": 68,
+      "productoId": 27,
+      "nombre": "256 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1d1f24",
+      "almacenamiento": "256 GB",
+      "precio": 21900,
+      "stock": 12,
+      "sku": "XIA-027-068",
+      "imagen": "img/productos/redmi-note-15-pro-5g-negro.webp"
+    },
+    {
+      "id": 69,
+      "productoId": 27,
+      "nombre": "256 GB · Azul glaciar",
+      "color": "Azul glaciar",
+      "colorHex": "#9ec3de",
+      "almacenamiento": "256 GB",
+      "precio": 21900,
+      "stock": 8,
+      "sku": "XIA-027-069",
+      "imagen": "img/productos/redmi-note-15-pro-5g-azul-glaciar.webp"
+    },
+    {
+      "id": 70,
+      "productoId": 27,
+      "nombre": "256 GB · Titanio",
+      "color": "Titanio",
+      "colorHex": "#a9a39a",
+      "almacenamiento": "256 GB",
+      "precio": 21900,
+      "stock": 5,
+      "sku": "XIA-027-070",
+      "imagen": "img/productos/redmi-note-15-pro-5g-titanio.webp"
+    },
+    {
+      "id": 71,
+      "productoId": 28,
+      "nombre": "256 GB · Azul glaciar",
+      "color": "Azul glaciar",
+      "colorHex": "#9ec3de",
+      "almacenamiento": "256 GB",
+      "precio": 27900,
+      "stock": 7,
+      "sku": "XIA-028-071",
+      "imagen": "img/productos/redmi-note-15-pro-plus-5g-azul-glaciar.webp"
+    },
+    {
+      "id": 72,
+      "productoId": 28,
+      "nombre": "256 GB · Café moca",
+      "color": "Café moca",
+      "colorHex": "#6a4e3f",
+      "almacenamiento": "256 GB",
+      "precio": 27900,
+      "stock": 4,
+      "sku": "XIA-028-072",
+      "imagen": "img/productos/redmi-note-15-pro-plus-5g-cafe-moca.webp"
+    },
+    {
+      "id": 73,
+      "productoId": 28,
+      "nombre": "512 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1d1f24",
+      "almacenamiento": "512 GB",
+      "precio": 31900,
+      "stock": 5,
+      "sku": "XIA-028-073",
+      "imagen": "img/productos/redmi-note-15-pro-plus-5g-negro.webp"
+    },
+    {
+      "id": 74,
+      "productoId": 29,
+      "nombre": "256 GB · Azul profundo",
+      "color": "Azul profundo",
+      "colorHex": "#1f3a73",
+      "almacenamiento": "256 GB",
+      "precio": 56900,
+      "stock": 4,
+      "sku": "XIA-029-074",
+      "imagen": "img/productos/xiaomi-17t-pro-azul-profundo.webp"
+    },
+    {
+      "id": 75,
+      "productoId": 29,
+      "nombre": "256 GB · Violeta profundo",
+      "color": "Violeta profundo",
+      "colorHex": "#4b2f6e",
+      "almacenamiento": "256 GB",
+      "precio": 56900,
+      "stock": 3,
+      "sku": "XIA-029-075",
+      "imagen": "img/productos/xiaomi-17t-pro-violeta-profundo.webp"
+    },
+    {
+      "id": 76,
+      "productoId": 29,
+      "nombre": "512 GB · Negro",
+      "color": "Negro",
+      "colorHex": "#1b1c20",
+      "almacenamiento": "512 GB",
+      "precio": 62900,
+      "stock": 3,
+      "sku": "XIA-029-076",
+      "imagen": "img/productos/xiaomi-17t-pro-negro.webp"
+    },
+    {
+      "id": 77,
+      "productoId": 30,
+      "nombre": "256 GB · Hematita",
+      "color": "Hematita",
+      "colorHex": "#4a4b4f",
+      "almacenamiento": "256 GB",
+      "precio": 49900,
+      "stock": 4,
+      "sku": "MOT-030-077",
+      "imagen": "img/productos/motorola-razr-70-hematita.webp"
+    },
+    {
+      "id": 78,
+      "productoId": 30,
+      "nombre": "256 GB · Violeta hielo",
+      "color": "Violeta hielo",
+      "colorHex": "#c9c3e8",
+      "almacenamiento": "256 GB",
+      "precio": 49900,
+      "stock": 3,
+      "sku": "MOT-030-078",
+      "imagen": "img/productos/motorola-razr-70-violeta-hielo.webp"
+    },
+    {
+      "id": 79,
+      "productoId": 30,
+      "nombre": "256 GB · Verde deportivo",
+      "color": "Verde deportivo",
+      "colorHex": "#3e7a4f",
+      "almacenamiento": "256 GB",
+      "precio": 49900,
+      "stock": 2,
+      "sku": "MOT-030-079",
+      "imagen": "img/productos/motorola-razr-70-verde-deportivo.webp"
+    },
+    {
+      "id": 80,
+      "productoId": 31,
+      "nombre": "256 GB · Azul cobalto",
+      "color": "Azul cobalto",
+      "colorHex": "#2f4fa2",
+      "almacenamiento": "256 GB",
+      "precio": 32900,
+      "stock": 5,
+      "sku": "MOT-031-080",
+      "imagen": "img/productos/moto-g-stylus-2026-azul-cobalto.webp"
+    },
+    {
+      "id": 81,
+      "productoId": 31,
+      "nombre": "256 GB · Gris pizarra",
+      "color": "Gris pizarra",
+      "colorHex": "#5a5f68",
+      "almacenamiento": "256 GB",
+      "precio": 32900,
+      "stock": 4,
+      "sku": "MOT-031-081",
+      "imagen": "img/productos/moto-g-stylus-2026-gris-pizarra.webp"
+    },
+    {
+      "id": 82,
+      "productoId": 32,
+      "nombre": "128 GB · Azul",
+      "color": "Azul",
+      "colorHex": "#8fb4e3",
+      "almacenamiento": "128 GB",
+      "precio": 27900,
+      "stock": 5,
+      "sku": "APP-032-082",
+      "imagen": "img/productos/ipad-a16-azul.webp"
+    },
+    {
+      "id": 83,
+      "productoId": 32,
+      "nombre": "128 GB · Rosado",
+      "color": "Rosado",
+      "colorHex": "#f0c3cf",
+      "almacenamiento": "128 GB",
+      "precio": 27900,
+      "stock": 4,
+      "sku": "APP-032-083",
+      "imagen": "img/productos/ipad-a16-rosado.webp"
+    },
+    {
+      "id": 84,
+      "productoId": 32,
+      "nombre": "128 GB · Amarillo",
+      "color": "Amarillo",
+      "colorHex": "#f3df8a",
+      "almacenamiento": "128 GB",
+      "precio": 27900,
+      "stock": 3,
+      "sku": "APP-032-084",
+      "imagen": "img/productos/ipad-a16-amarillo.webp"
+    },
+    {
+      "id": 85,
+      "productoId": 32,
+      "nombre": "256 GB · Plata",
+      "color": "Plata",
+      "colorHex": "#d6d8dc",
+      "almacenamiento": "256 GB",
+      "precio": 33900,
+      "stock": 3,
+      "sku": "APP-032-085",
+      "imagen": "img/productos/ipad-a16-plata.webp"
+    },
+    {
+      "id": 86,
+      "productoId": 33,
+      "nombre": "128 GB · Gris",
+      "color": "Gris",
+      "colorHex": "#8a8d93",
+      "almacenamiento": "128 GB",
+      "precio": 29900,
+      "stock": 4,
+      "sku": "SAM-033-086",
+      "imagen": "img/productos/galaxy-tab-s10-fe-gris.webp"
+    },
+    {
+      "id": 87,
+      "productoId": 33,
+      "nombre": "128 GB · Plata",
+      "color": "Plata",
+      "colorHex": "#c9cbd0",
+      "almacenamiento": "128 GB",
+      "precio": 29900,
+      "stock": 3,
+      "sku": "SAM-033-087",
+      "imagen": "img/productos/galaxy-tab-s10-fe-plata.webp"
+    },
+    {
+      "id": 88,
+      "productoId": 34,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f3f3f3",
+      "almacenamiento": null,
+      "precio": 14900,
+      "stock": 8,
+      "sku": "SAM-034-088",
+      "imagen": "img/productos/galaxy-buds4-pro-blanco.webp"
+    },
+    {
+      "id": 89,
+      "productoId": 34,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#26272c",
+      "almacenamiento": null,
+      "precio": 14900,
+      "stock": 6,
+      "sku": "SAM-034-089",
+      "imagen": "img/productos/galaxy-buds4-pro-negro.webp"
+    },
+    {
+      "id": 90,
+      "productoId": 35,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f3f3f3",
+      "almacenamiento": null,
+      "precio": 10900,
+      "stock": 9,
+      "sku": "SAM-035-090",
+      "imagen": "img/productos/galaxy-buds4-blanco.webp"
+    },
+    {
+      "id": 91,
+      "productoId": 35,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#26272c",
+      "almacenamiento": null,
+      "precio": 10900,
+      "stock": 7,
+      "sku": "SAM-035-091",
+      "imagen": "img/productos/galaxy-buds4-negro.webp"
+    },
+    {
+      "id": 92,
+      "productoId": 36,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f7f7f7",
+      "almacenamiento": null,
+      "precio": 16900,
+      "stock": 6,
+      "sku": "APP-036-092",
+      "imagen": "img/productos/airpods-pro-3-blanco.webp"
+    },
+    {
+      "id": 93,
+      "productoId": 37,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f1f1f1",
+      "almacenamiento": null,
+      "precio": 1990,
+      "stock": 20,
+      "sku": "CEL-037-093",
+      "imagen": "img/productos/cargador-inalambrico-15-w-blanco.webp"
+    },
+    {
+      "id": 94,
+      "productoId": 37,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#25262b",
+      "almacenamiento": null,
+      "precio": 1990,
+      "stock": 18,
+      "sku": "CEL-037-094",
+      "imagen": "img/productos/cargador-inalambrico-15-w-negro.webp"
+    },
+    {
+      "id": 95,
+      "productoId": 38,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#25262b",
+      "almacenamiento": null,
+      "precio": 590,
+      "stock": 40,
+      "sku": "CEL-038-095",
+      "imagen": "img/productos/cable-usb-c-a-usb-c-trenzado-1-m-negro.webp"
+    },
+    {
+      "id": 96,
+      "productoId": 38,
+      "nombre": "Azul",
+      "color": "Azul",
+      "colorHex": "#4d78c9",
+      "almacenamiento": null,
+      "precio": 590,
+      "stock": 30,
+      "sku": "CEL-038-096",
+      "imagen": "img/productos/cable-usb-c-a-usb-c-trenzado-1-m-azul.webp"
+    },
+    {
+      "id": 97,
+      "productoId": 38,
+      "nombre": "Blanco",
+      "color": "Blanco",
+      "colorHex": "#f1f1f1",
+      "almacenamiento": null,
+      "precio": 590,
+      "stock": 25,
+      "sku": "CEL-038-097",
+      "imagen": "img/productos/cable-usb-c-a-usb-c-trenzado-1-m-blanco.webp"
+    },
+    {
+      "id": 98,
+      "productoId": 39,
+      "nombre": "Negro",
+      "color": "Negro",
+      "colorHex": "#222",
+      "almacenamiento": null,
+      "precio": 9900,
+      "stock": 6,
+      "sku": "XIA-039-098",
+      "imagen": "img/productos/xiaomi-watch-s5-negro.webp"
+    },
+    {
+      "id": 99,
+      "productoId": 39,
+      "nombre": "Plata",
+      "color": "Plata",
+      "colorHex": "#c9cbd0",
+      "almacenamiento": null,
+      "precio": 9900,
+      "stock": 4,
+      "sku": "XIA-039-099",
+      "imagen": "img/productos/xiaomi-watch-s5-plata.webp"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": 1,
+      "codigo": "CTE-261115-2087",
+      "fecha": "2026-11-15T15:05:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-15T15:05:00.000Z",
+      "clienteId": 3,
+      "vendedorId": null,
+      "canal": "web",
+      "cliente": {
+        "nombre": "Camilo León",
+        "telefono": "809-555-1234",
+        "correo": "camilo@ejemplo.com"
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 4900,
+      "envio": 0,
+      "total": 4900,
+      "pago": {
+        "metodo": "tarjeta",
+        "ultimos4": "4242"
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 2,
+      "codigo": "CTE-261128-4410",
+      "fecha": "2026-11-28T19:42:00.000Z",
+      "estado": "pagado",
+      "pagado": true,
+      "fechaPago": "2026-11-28T19:42:00.000Z",
+      "clienteId": 3,
+      "vendedorId": null,
+      "canal": "web",
+      "cliente": {
+        "nombre": "Camilo León",
+        "telefono": "809-555-1234",
+        "correo": "camilo@ejemplo.com"
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 15450,
+      "envio": 0,
+      "total": 15450,
+      "pago": {
+        "metodo": "financiamiento",
+        "ultimos4": null
+      },
+      "financiamiento": {
+        "planId": 2,
+        "meses": 12,
+        "inicial": 2318,
+        "cuota": 1182,
+        "totalFinanciado": 16501,
+        "estado": "en_revision",
+        "solicitante": {
+          "cedula": "•••-•••••45-6",
+          "vencimientoCedula": "2031-05",
+          "ciudad": "Bonao",
+          "provincia": "Monseñor Nouel",
+          "vivienda": "Propia",
+          "situacionLaboral": "Empleado",
+          "lugarTrabajo": "Falconbridge Dominicana",
+          "ingresoMensual": 45000,
+          "tiempoEmpleo": "3 años",
+          "banco": "Banreservas",
+          "tipoCuenta": "Ahorro",
+          "cuenta": "••••5678"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "codigo": "CTE-261012-3000",
+      "fecha": "2026-10-12T14:00:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-10-12T14:00:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "María Gómez",
+        "telefono": "809-555-1000",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 16900,
+      "envio": 0,
+      "total": 16900,
+      "pago": {
+        "metodo": "efectivo",
+        "ultimos4": null
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 4,
+      "codigo": "CTE-261024-3137",
+      "fecha": "2026-10-24T16:20:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-10-24T16:20:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Rafael Núñez",
+        "telefono": "809-555-1077",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 29800,
+      "envio": 0,
+      "total": 29800,
+      "pago": {
+        "metodo": "tarjeta",
+        "ultimos4": "4242"
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 5,
+      "codigo": "CTE-261103-3274",
+      "fecha": "2026-11-03T10:15:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-03T10:15:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Pedro Santana",
+        "telefono": "809-555-1154",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 16900,
+      "envio": 0,
+      "total": 16900,
+      "pago": {
+        "metodo": "efectivo",
+        "ultimos4": null
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 6,
+      "codigo": "CTE-261106-3411",
+      "fecha": "2026-11-06T17:30:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-06T17:30:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Yesenia Polanco",
+        "telefono": "809-555-1231",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 24750,
+      "envio": 0,
+      "total": 24750,
+      "pago": {
+        "metodo": "tarjeta",
+        "ultimos4": "4242"
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 7,
+      "codigo": "CTE-261111-3548",
+      "fecha": "2026-11-11T12:10:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-11T12:10:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Luis Martínez",
+        "telefono": "809-555-1308",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 18750,
+      "envio": 0,
+      "total": 18750,
+      "pago": {
+        "metodo": "financiamiento",
+        "ultimos4": null
+      },
+      "financiamiento": {
+        "planId": 1,
+        "meses": 6,
+        "inicial": 3750,
+        "cuota": 2500,
+        "totalFinanciado": 18750,
+        "estado": "aprobado",
+        "solicitante": {
+          "cedula": "•••-•••••45-6",
+          "vencimientoCedula": "2031-05",
+          "ciudad": "Bonao",
+          "provincia": "Monseñor Nouel",
+          "vivienda": "Propia",
+          "situacionLaboral": "Empleado",
+          "lugarTrabajo": "Falconbridge Dominicana",
+          "ingresoMensual": 45000,
+          "tiempoEmpleo": "3 años",
+          "banco": "Banreservas",
+          "tipoCuenta": "Ahorro",
+          "cuenta": "••••5678"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "codigo": "CTE-261114-3685",
+      "fecha": "2026-11-14T15:45:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-14T15:45:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Carmen Díaz",
+        "telefono": "809-555-1385",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 2900,
+      "envio": 0,
+      "total": 2900,
+      "pago": {
+        "metodo": "tarjeta",
+        "ultimos4": "4242"
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 9,
+      "codigo": "CTE-261119-3822",
+      "fecha": "2026-11-19T11:05:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-19T11:05:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Ana Rodríguez",
+        "telefono": "809-555-1462",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 14900,
+      "envio": 0,
+      "total": 14900,
+      "pago": {
+        "metodo": "efectivo",
+        "ultimos4": null
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 10,
+      "codigo": "CTE-261122-3959",
+      "fecha": "2026-11-22T18:00:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-22T18:00:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Julio Batista",
+        "telefono": "809-555-1539",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 32900,
+      "envio": 0,
+      "total": 32900,
+      "pago": {
+        "metodo": "financiamiento",
+        "ultimos4": null
+      },
+      "financiamiento": {
+        "planId": 3,
+        "meses": 18,
+        "inicial": 3290,
+        "cuota": 1875,
+        "totalFinanciado": 37045,
+        "estado": "aprobado",
+        "solicitante": {
+          "cedula": "•••-•••••45-6",
+          "vencimientoCedula": "2031-05",
+          "ciudad": "Bonao",
+          "provincia": "Monseñor Nouel",
+          "vivienda": "Propia",
+          "situacionLaboral": "Empleado",
+          "lugarTrabajo": "Falconbridge Dominicana",
+          "ingresoMensual": 45000,
+          "tiempoEmpleo": "3 años",
+          "banco": "Banreservas",
+          "tipoCuenta": "Ahorro",
+          "cuenta": "••••5678"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "codigo": "CTE-261126-4096",
+      "fecha": "2026-11-26T13:40:00.000Z",
+      "estado": "entregado",
+      "pagado": true,
+      "fechaPago": "2026-11-26T13:40:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "Rosa Almonte",
+        "telefono": "809-555-1616",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 24750,
+      "envio": 0,
+      "total": 24750,
+      "pago": {
+        "metodo": "tarjeta",
+        "ultimos4": "4242"
+      },
+      "financiamiento": null
+    },
+    {
+      "id": 12,
+      "codigo": "CTE-261129-4233",
+      "fecha": "2026-11-29T16:25:00.000Z",
+      "estado": "pagado",
+      "pagado": true,
+      "fechaPago": "2026-11-29T16:25:00.000Z",
+      "clienteId": null,
+      "vendedorId": 2,
+      "canal": "sucursal",
+      "cliente": {
+        "nombre": "José Pérez",
+        "telefono": "809-555-1693",
+        "correo": ""
+      },
+      "entrega": {
+        "metodo": "retiro",
+        "sucursalId": 1
+      },
+      "subtotal": 32900,
+      "envio": 0,
+      "total": 32900,
+      "pago": {
+        "metodo": "financiamiento",
+        "ultimos4": null
+      },
+      "financiamiento": {
+        "planId": 2,
+        "meses": 12,
+        "inicial": 4935,
+        "cuota": 2517,
+        "totalFinanciado": 35137,
+        "estado": "en_revision",
+        "solicitante": {
+          "cedula": "•••-•••••45-6",
+          "vencimientoCedula": "2031-05",
+          "ciudad": "Bonao",
+          "provincia": "Monseñor Nouel",
+          "vivienda": "Propia",
+          "situacionLaboral": "Empleado",
+          "lugarTrabajo": "Falconbridge Dominicana",
+          "ingresoMensual": 45000,
+          "tiempoEmpleo": "3 años",
+          "banco": "Banreservas",
+          "tipoCuenta": "Ahorro",
+          "cuenta": "••••5678"
+        }
+      }
+    }
+  ],
+  "detallesPedido": [
+    {
+      "id": 1,
+      "pedidoId": 1,
+      "productoId": 13,
+      "varianteId": 25,
+      "nombreProducto": "Galaxy Buds FE",
+      "nombreVariante": "Blanco",
+      "precioUnitario": 4900,
+      "cantidad": 1,
+      "subtotal": 4900,
+      "imagen": "img/productos/galaxy-buds-fe-blanco.webp"
+    },
+    {
+      "id": 2,
+      "pedidoId": 2,
+      "productoId": 6,
+      "varianteId": 14,
+      "nombreProducto": "Redmi Note 14",
+      "nombreVariante": "256 GB · Azul",
+      "precioUnitario": 14900,
+      "cantidad": 1,
+      "subtotal": 14900,
+      "imagen": "img/productos/redmi-note-14-azul.webp"
+    },
+    {
+      "id": 3,
+      "pedidoId": 2,
+      "productoId": 17,
+      "varianteId": 32,
+      "nombreProducto": "Funda de silicona",
+      "nombreVariante": "Para Redmi Note 14 · Rojo",
+      "precioUnitario": 550,
+      "cantidad": 1,
+      "subtotal": 550,
+      "imagen": "img/productos/funda-silicona-rojo.webp"
+    },
+    {
+      "id": 4,
+      "pedidoId": 3,
+      "productoId": 8,
+      "varianteId": 16,
+      "nombreProducto": "Moto G85",
+      "nombreVariante": "256 GB · Azul cobalto",
+      "precioUnitario": 16900,
+      "cantidad": 1,
+      "subtotal": 16900,
+      "imagen": "img/productos/moto-g85-azul-cobalto.webp"
+    },
+    {
+      "id": 5,
+      "pedidoId": 4,
+      "productoId": 6,
+      "varianteId": 14,
+      "nombreProducto": "Redmi Note 14",
+      "nombreVariante": "256 GB · Azul",
+      "precioUnitario": 14900,
+      "cantidad": 2,
+      "subtotal": 29800,
+      "imagen": "img/productos/redmi-note-14-azul.webp"
+    },
+    {
+      "id": 6,
+      "pedidoId": 5,
+      "productoId": 8,
+      "varianteId": 17,
+      "nombreProducto": "Moto G85",
+      "nombreVariante": "256 GB · Verde olivo",
+      "precioUnitario": 16900,
+      "cantidad": 1,
+      "subtotal": 16900,
+      "imagen": "img/productos/moto-g85-verde-olivo.webp"
+    },
+    {
+      "id": 7,
+      "pedidoId": 6,
+      "productoId": 9,
+      "varianteId": 18,
+      "nombreProducto": "Edge 50 Fusion",
+      "nombreVariante": "256 GB · Rosa",
+      "precioUnitario": 22900,
+      "cantidad": 1,
+      "subtotal": 22900,
+      "imagen": "img/productos/edge-50-fusion-rosa.webp"
+    },
+    {
+      "id": 8,
+      "pedidoId": 6,
+      "productoId": 15,
+      "varianteId": 27,
+      "nombreProducto": "Power Bank 10000 mAh",
+      "nombreVariante": "Negro",
+      "precioUnitario": 1850,
+      "cantidad": 1,
+      "subtotal": 1850,
+      "imagen": "img/productos/power-bank-10000-negro.webp"
+    },
+    {
+      "id": 9,
+      "pedidoId": 7,
+      "productoId": 8,
+      "varianteId": 16,
+      "nombreProducto": "Moto G85",
+      "nombreVariante": "256 GB · Azul cobalto",
+      "precioUnitario": 16900,
+      "cantidad": 1,
+      "subtotal": 16900,
+      "imagen": "img/productos/moto-g85-azul-cobalto.webp"
+    },
+    {
+      "id": 10,
+      "pedidoId": 7,
+      "productoId": 15,
+      "varianteId": 27,
+      "nombreProducto": "Power Bank 10000 mAh",
+      "nombreVariante": "Negro",
+      "precioUnitario": 1850,
+      "cantidad": 1,
+      "subtotal": 1850,
+      "imagen": "img/productos/power-bank-10000-negro.webp"
+    },
+    {
+      "id": 11,
+      "pedidoId": 8,
+      "productoId": 16,
+      "varianteId": 28,
+      "nombreProducto": "Redmi Watch 5 Active",
+      "nombreVariante": "Negro",
+      "precioUnitario": 2900,
+      "cantidad": 1,
+      "subtotal": 2900,
+      "imagen": "img/productos/redmi-watch-5-negro.webp"
+    },
+    {
+      "id": 12,
+      "pedidoId": 9,
+      "productoId": 6,
+      "varianteId": 14,
+      "nombreProducto": "Redmi Note 14",
+      "nombreVariante": "256 GB · Azul",
+      "precioUnitario": 14900,
+      "cantidad": 1,
+      "subtotal": 14900,
+      "imagen": "img/productos/redmi-note-14-azul.webp"
+    },
+    {
+      "id": 13,
+      "pedidoId": 10,
+      "productoId": 7,
+      "varianteId": 15,
+      "nombreProducto": "Xiaomi 14T",
+      "nombreVariante": "256 GB · Gris titanio",
+      "precioUnitario": 32900,
+      "cantidad": 1,
+      "subtotal": 32900,
+      "imagen": "img/productos/xiaomi-14t-gris-titanio.webp"
+    },
+    {
+      "id": 14,
+      "pedidoId": 11,
+      "productoId": 9,
+      "varianteId": 18,
+      "nombreProducto": "Edge 50 Fusion",
+      "nombreVariante": "256 GB · Rosa",
+      "precioUnitario": 22900,
+      "cantidad": 1,
+      "subtotal": 22900,
+      "imagen": "img/productos/edge-50-fusion-rosa.webp"
+    },
+    {
+      "id": 15,
+      "pedidoId": 11,
+      "productoId": 15,
+      "varianteId": 27,
+      "nombreProducto": "Power Bank 10000 mAh",
+      "nombreVariante": "Negro",
+      "precioUnitario": 1850,
+      "cantidad": 1,
+      "subtotal": 1850,
+      "imagen": "img/productos/power-bank-10000-negro.webp"
+    },
+    {
+      "id": 16,
+      "pedidoId": 12,
+      "productoId": 7,
+      "varianteId": 15,
+      "nombreProducto": "Xiaomi 14T",
+      "nombreVariante": "256 GB · Gris titanio",
+      "precioUnitario": 32900,
+      "cantidad": 1,
+      "subtotal": 32900,
+      "imagen": "img/productos/xiaomi-14t-gris-titanio.webp"
+    }
+  ],
+  "sucursales": [
+    {
+      "id": 1,
+      "nombre": "Cel The End Bonao",
+      "ciudad": "Bonao",
+      "provincia": "Monseñor Nouel",
+      "direccion": "Calle Duarte #45, Centro",
+      "telefono": "809-525-0101",
+      "whatsapp": "829-525-0101",
+      "horario": "Lun a Sáb 8:30 a. m. – 7:00 p. m.",
+      "mapa": {
+        "x": 338,
+        "y": 220
+      },
+      "imagen": "img/sucursales/bonao.webp"
+    },
+    {
+      "id": 2,
+      "nombre": "Cel The End La Vega",
+      "ciudad": "La Vega",
+      "provincia": "La Vega",
+      "direccion": "Av. Pedro A. Rivera #120",
+      "telefono": "809-573-0202",
+      "whatsapp": "829-573-0202",
+      "horario": "Lun a Sáb 8:30 a. m. – 7:00 p. m.",
+      "mapa": {
+        "x": 314,
+        "y": 167
+      },
+      "imagen": "img/sucursales/la-vega.webp"
+    },
+    {
+      "id": 3,
+      "nombre": "Cel The End Santiago",
+      "ciudad": "Santiago",
+      "provincia": "Santiago",
+      "direccion": "Av. Juan Pablo Duarte #78",
+      "telefono": "809-582-0303",
+      "whatsapp": "829-582-0303",
+      "horario": "Lun a Sáb 9:00 a. m. – 8:00 p. m. · Dom 10:00 a. m. – 2:00 p. m.",
+      "mapa": {
+        "x": 280,
+        "y": 124
+      },
+      "imagen": "img/sucursales/santiago.webp"
+    },
+    {
+      "id": 4,
+      "nombre": "Cel The End Santo Domingo",
+      "ciudad": "Santo Domingo",
+      "provincia": "Distrito Nacional",
+      "direccion": "Av. Winston Churchill #300, Piantini",
+      "telefono": "809-555-0404",
+      "whatsapp": "829-555-0404",
+      "horario": "Lun a Sáb 9:00 a. m. – 8:00 p. m. · Dom 10:00 a. m. – 4:00 p. m.",
+      "mapa": {
+        "x": 434,
+        "y": 308
+      },
+      "imagen": "img/sucursales/santo-domingo.webp"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Administrador",
+      "correo": "admin@celtheend.do",
+      "clave": "admin123",
+      "telefono": "809-525-0100",
+      "rol": "admin",
+      "sucursalId": null,
+      "direccion": null,
+      "preferencias": null,
+      "avisos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": true
+      },
+      "fechaRegistro": "2026-10-01T09:00:00.000Z",
+      "usuario": "admin123",
+      "correos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": false
+      }
+    },
+    {
+      "id": 2,
+      "nombre": "Laura Méndez",
+      "correo": "vendedor@celtheend.do",
+      "clave": "venta123",
+      "telefono": "829-555-0102",
+      "rol": "vendedor",
+      "sucursalId": 1,
+      "direccion": null,
+      "preferencias": null,
+      "avisos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": true
+      },
+      "fechaRegistro": "2026-10-05T09:00:00.000Z",
+      "usuario": "venta123",
+      "correos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": true
+      }
+    },
+    {
+      "id": 3,
+      "nombre": "Camilo León",
+      "correo": "camilo@ejemplo.com",
+      "clave": "cliente123",
+      "telefono": "809-555-1234",
+      "rol": "cliente",
+      "sucursalId": 1,
+      "direccion": {
+        "direccion": "Av. Duarte #12",
+        "ciudad": "Bonao",
+        "referencia": "Frente al parque"
+      },
+      "preferencias": null,
+      "avisos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": true
+      },
+      "fechaRegistro": "2026-11-02T15:30:00.000Z",
+      "correos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": true
+      }
+    },
+    {
+      "id": 4,
+      "nombre": "María Gómez",
+      "correo": "maria@ejemplo.com",
+      "clave": "cliente123",
+      "telefono": "829-555-2211",
+      "rol": "cliente",
+      "sucursalId": 3,
+      "direccion": null,
+      "preferencias": null,
+      "avisos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": true
+      },
+      "fechaRegistro": "2026-11-10T11:00:00.000Z",
+      "correos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": true
+      }
+    },
+    {
+      "id": 5,
+      "nombre": "José Pérez",
+      "correo": "jose@ejemplo.com",
+      "clave": "cliente123",
+      "telefono": "849-555-7788",
+      "rol": "cliente",
+      "sucursalId": 1,
+      "direccion": null,
+      "preferencias": null,
+      "avisos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": false
+      },
+      "fechaRegistro": "2026-11-20T18:10:00.000Z",
+      "correos": {
+        "pedidos": true,
+        "pagos": true,
+        "ofertas": false
+      }
+    }
+  ],
+  "planesFinanciamiento": [
+    {
+      "id": 1,
+      "nombre": "Plan Corto",
+      "meses": 6,
+      "inicial": 0.2,
+      "recargo": 0.0,
+      "destacado": true
+    },
+    {
+      "id": 2,
+      "nombre": "Plan Clásico",
+      "meses": 12,
+      "inicial": 0.15,
+      "recargo": 0.08,
+      "destacado": false
+    },
+    {
+      "id": 3,
+      "nombre": "Plan Extendido",
+      "meses": 18,
+      "inicial": 0.1,
+      "recargo": 0.14,
+      "destacado": false
+    },
+    {
+      "id": 4,
+      "nombre": "Plan Máximo",
+      "meses": 24,
+      "inicial": 0.1,
+      "recargo": 0.2,
+      "destacado": false
+    }
+  ],
+  "notificaciones": [
+    {
+      "id": 1,
+      "usuarioId": 3,
+      "titulo": "¡Bienvenido a Cel The End!",
+      "mensaje": "Ya puedes guardar tus pedidos, direcciones y preferencias.",
+      "tipo": "info",
+      "enlace": "/cuenta",
+      "leida": true,
+      "fecha": "2026-11-02T15:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "usuarioId": 3,
+      "titulo": "Pedido entregado",
+      "mensaje": "Tu pedido CTE-261115-2087 fue entregado. ¡Disfrútalo!",
+      "tipo": "exito",
+      "enlace": "/mis-pedidos",
+      "leida": true,
+      "fecha": "2026-11-17T10:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "usuarioId": 3,
+      "titulo": "Financiamiento en revisión",
+      "mensaje": "Recibimos tu solicitud del pedido CTE-261128-4410. Te respondemos en 24 horas.",
+      "tipo": "aviso",
+      "enlace": "/mis-pedidos",
+      "leida": false,
+      "fecha": "2026-11-28T19:43:00.000Z"
+    },
+    {
+      "id": 4,
+      "usuarioId": 1,
+      "titulo": "Nueva solicitud de vendedor",
+      "mensaje": "José Pérez quiere vender en Cel The End Bonao.",
+      "tipo": "info",
+      "enlace": "/admin/clientes",
+      "leida": false,
+      "fecha": "2026-11-27T09:12:00.000Z"
+    },
+    {
+      "id": 5,
+      "usuarioId": 2,
+      "titulo": "Financiamiento por revisar",
+      "mensaje": "El pedido de José Pérez espera aprobación.",
+      "tipo": "aviso",
+      "enlace": "/ventas/financiamientos",
+      "leida": false,
+      "fecha": "2026-11-29T16:26:00.000Z"
+    }
+  ],
+  "solicitudesVendedor": [
+    {
+      "id": 1,
+      "usuarioId": 5,
+      "nombre": "José Pérez",
+      "telefono": "849-555-7788",
+      "correo": "jose@ejemplo.com",
+      "cedula": "•••-•••••89-0",
+      "sucursalId": 1,
+      "experiencia": "1 a 3 años",
+      "motivo": "Trabajé dos años en una tienda de accesorios y quiero crecer en ventas.",
+      "hojaDeVida": "cv-jose-perez.pdf",
+      "estado": "pendiente",
+      "fecha": "2026-11-27T09:12:00.000Z",
+      "fechaRespuesta": null
+    }
+  ],
+  "citas": [],
+  "anuncios": [
+    {
+      "id": 1,
+      "tipo": "promocion",
+      "titulo": "Black Friday: hasta 20 % en celulares",
+      "mensaje": "Aprovecha descuentos en toda la línea de celulares, incluida la nueva serie Galaxy S26. Válido en línea y en sucursales.",
+      "imagen": "img/productos/galaxy-s26-ultra-violeta-cobalto.webp",
+      "cupon": "BLACK20",
+      "descuento": 20,
+      "aplicaA": "celulares",
+      "desde": "2026-11-28",
+      "hasta": "2026-12-02",
+      "botonTexto": "Ver ofertas",
+      "enlace": "/catalogo?categoria=celulares",
+      "audiencia": "todos",
+      "canales": {
+        "app": true,
+        "correo": true,
+        "banner": true
+      },
+      "estado": "activo",
+      "programadoPara": null,
+      "creadoPor": 1,
+      "fechaCreacion": "2026-11-27T14:00:00.000Z",
+      "envio": {
+        "fecha": "2026-11-28T12:00:00.000Z",
+        "app": 5,
+        "correo": 3,
+        "enviados": 0,
+        "simulados": 3,
+        "fallidos": 0
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "anuncio",
+      "titulo": "Nuevo iPhone 18 Pro ya disponible",
+      "mensaje": "El iPhone 18 Pro llegó a todas nuestras sucursales en Burgundy, Negro, Plata y Glacier. Llévatelo al contado o en cuotas.",
+      "imagen": "img/productos/iphone-18-pro-burgundy.webp",
+      "cupon": "",
+      "descuento": null,
+      "aplicaA": "todo",
+      "desde": "2026-11-25",
+      "hasta": "",
+      "botonTexto": "Ver iPhone 18 Pro",
+      "enlace": "/producto/23",
+      "audiencia": "suscritos",
+      "canales": {
+        "app": true,
+        "correo": true,
+        "banner": false
+      },
+      "estado": "activo",
+      "programadoPara": null,
+      "creadoPor": 1,
+      "fechaCreacion": "2026-11-24T15:00:00.000Z",
+      "envio": {
+        "fecha": "2026-11-25T13:00:00.000Z",
+        "app": 3,
+        "correo": 3,
+        "enviados": 0,
+        "simulados": 3,
+        "fallidos": 0
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "promocion",
+      "titulo": "Financia sin recargo en diciembre",
+      "mensaje": "Durante diciembre, el Plan Corto de 6 meses no tiene recargo en todos los celulares. Solicítalo en línea o en tu sucursal.",
+      "imagen": "img/app/financiamiento.webp",
+      "cupon": "",
+      "descuento": null,
+      "aplicaA": "todo",
+      "desde": "2026-12-05",
+      "hasta": "2026-12-31",
+      "botonTexto": "Ver planes",
+      "enlace": "/financiamiento",
+      "audiencia": "clientes",
+      "canales": {
+        "app": true,
+        "correo": true,
+        "banner": false
+      },
+      "estado": "programado",
+      "programadoPara": "2026-12-05T13:00:00.000Z",
+      "creadoPor": 1,
+      "fechaCreacion": "2026-11-30T16:00:00.000Z",
+      "envio": null
+    },
+    {
+      "id": 4,
+      "tipo": "anuncio",
+      "titulo": "Horario especial de Navidad",
+      "mensaje": "El 24 y el 31 de diciembre todas las sucursales abren de 8:30 a. m. a 3:00 p. m. El 25 de diciembre y el 1 de enero permanecemos cerrados.",
+      "imagen": "img/sucursales/bonao.webp",
+      "cupon": "",
+      "descuento": null,
+      "aplicaA": "todo",
+      "desde": "",
+      "hasta": "",
+      "botonTexto": "Ver sucursales",
+      "enlace": "/sucursales",
+      "audiencia": "todos",
+      "canales": {
+        "app": true,
+        "correo": false,
+        "banner": false
+      },
+      "estado": "borrador",
+      "programadoPara": null,
+      "creadoPor": 1,
+      "fechaCreacion": "2026-12-01T10:00:00.000Z",
+      "envio": null
+    },
+    {
+      "id": 5,
+      "tipo": "promocion",
+      "titulo": "Cyber Monday: 50 % en accesorios",
+      "mensaje": "Solo por hoy, la mitad de precio en fundas, cargadores, cables y audífonos.",
+      "imagen": "img/productos/galaxy-buds4-pro-blanco.webp",
+      "cupon": "CYBER50",
+      "descuento": 50,
+      "aplicaA": "accesorios",
+      "desde": "2026-11-30",
+      "hasta": "2026-11-30",
+      "botonTexto": "Ver accesorios",
+      "enlace": "/catalogo?categoria=accesorios",
+      "audiencia": "suscritos",
+      "canales": {
+        "app": true,
+        "correo": true,
+        "banner": true
+      },
+      "estado": "activo",
+      "programadoPara": null,
+      "creadoPor": 1,
+      "fechaCreacion": "2026-11-29T12:00:00.000Z",
+      "envio": {
+        "fecha": "2026-11-30T11:00:00.000Z",
+        "app": 3,
+        "correo": 3,
+        "enviados": 0,
+        "simulados": 3,
+        "fallidos": 0
+      }
+    }
+  ],
+  "correos": [],
+  "configuracion": [
+    {
+      "id": 1,
+      "correo": {
+        "serviceId": "",
+        "templateId": "",
+        "publicKey": "",
+        "remitente": "Cel The End",
+        "automaticos": {
+          "compra": true,
+          "estado": true,
+          "financiamiento": true,
+          "bienvenida": true
+        }
+      }
+    }
+  ]
+}
