@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useCargar } from '../../hooks/useCargar.js';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { cambiarEstadoPedido, listarPedidos, resolverFinanciamiento } from '../../services/pedidosService.js';
+import { cambiarEstadoPedido, listarPedidos, resolverFinanciamiento, compraCompletada } from '../../services/pedidosService.js';
 import { listarSucursales } from '../../services/otrosServicios.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { ESTADOS_PEDIDO } from '../../services/config.js';
@@ -75,7 +75,7 @@ export default function AdminPedidos() {
   const [filtro, setFiltro] = useState('');
   const [q, setQ] = useState('');
   const lista = useMemo(() => (pedidos || []).filter((p) => (!filtro || (filtro === 'financiamiento' ? p.financiamiento?.estado === 'en_revision' : p.estado === filtro)) && (!q.trim() || `${p.codigo} ${p.cliente.nombre}`.toLowerCase().includes(q.trim().toLowerCase()))), [pedidos, filtro, q]);
-  const ventas = (pedidos || []).filter((p) => p.pagado).reduce((s, p) => s + p.total, 0);
+  const ventas = (pedidos || []).filter(compraCompletada).reduce((s, p) => s + p.total, 0);
   return (
     <div className="col panel-pagina">
       <div className="cabecera"><h1 className="t-h1">Pedidos</h1><p className="t-peq suave">{pedidos ? `${pedidos.length} pedidos · ${moneda(ventas)} vendidos` : ' '}</p></div>

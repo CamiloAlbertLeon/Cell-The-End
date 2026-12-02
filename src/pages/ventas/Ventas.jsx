@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import { useCargar } from '../../hooks/useCargar.js';
-import { crearPedido, listarPedidos, pagarPedido, cambiarEstadoPedido } from '../../services/pedidosService.js';
+import { crearPedido, listarPedidos, pagarPedido, cambiarEstadoPedido, compraCompletada } from '../../services/pedidosService.js';
 import { obtenerCatalogo, puedeGestionar } from '../../services/productosService.js';
 import { listarCitas, listarPlanes, listarSucursales } from '../../services/otrosServicios.js';
 import { COMISION_VENDEDOR, META_EQUIPOS_MES, METODOS_PAGO } from '../../services/config.js';
@@ -34,13 +34,14 @@ export function VentasResumen() {
   const hoy = new Date();
   const mesPasado = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 15);
   const r = useMemo(() => {
-    const v = (ventas || []).filter((p) => p.pagado);
+    const v = (ventas || []).filter(compraCompletada);
     const mes = v.filter((p) => mismoMes(p.fecha, hoy));
     const antes = v.filter((p) => mismoMes(p.fecha, mesPasado));
     const total = mes.reduce((s, p) => s + monto(p), 0);
     const totalAntes = antes.reduce((s, p) => s + monto(p), 0);
     const equipos = mes.reduce((s, p) => s + unidades(p), 0);
-    const fin = mes.filter((p) => p.financiamiento);
+    // Financiamientos del mes, también los que esperan aprobación (esos aún no suman a ventas)
+    const fin = (ventas || []).filter((p) => p.financiamiento && p.pagado && mismoMes(p.fecha, hoy));
     const semanas = [0, 0, 0, 0, 0];
     mes.forEach((p) => { semanas[Math.min(4, Math.floor((new Date(p.fecha).getDate() - 1) / 7))] += monto(p); });
     return { total, cambio: totalAntes ? Math.round(((total - totalAntes) / totalAntes) * 100) : null, equipos, comision: Math.round(total * COMISION_VENDEDOR), fin: fin.length, finPend: fin.filter((p) => p.financiamiento.estado === 'en_revision').length, semanas };
@@ -234,7 +235,7 @@ export function VentasHistorial() {
   const { datos: sucursales } = useCargar(listarSucursales);
   return (
     <div className="col panel-pagina">
-      <div className="cabecera-fila"><div className="cabecera"><h1 className="t-h1">Mis ventas</h1><p className="t-peq suave">{ventas ? `${ventas.length} ventas · ${moneda(ventas.filter((p) => p.pagado).reduce((s, p) => s + monto(p), 0))}` : ' '}</p></div><Link to="/ventas/nueva" className="btn btn--acento"><Icono nombre="mas" tamano={18} grosor={2} />Nueva venta</Link></div>
+      <div className="cabecera-fila"><div className="cabecera"><h1 className="t-h1">Mis ventas</h1><p className="t-peq suave">{ventas ? `${ventas.length} ventas · ${moneda(ventas.filter(compraCompletada).reduce((s, p) => s + monto(p), 0))}` : ' '}</p></div><Link to="/ventas/nueva" className="btn btn--acento"><Icono nombre="mas" tamano={18} grosor={2} />Nueva venta</Link></div>
       {cargando && !ventas && <Cargando />}
       {ventas && !ventas.length && <EstadoVacio icono="recibo" titulo="Aún no registras ventas" accion={{ a: '/ventas/nueva', texto: 'Registrar venta' }} />}
       {ventas?.length > 0 && <ListaPedidosPanel pedidos={ventas} sucursales={sucursales || []} recargar={recargar} setDatos={setDatos} />}
@@ -266,10 +267,10 @@ export function VentasClientes() {
   const { datos: sucursales } = useCargar(listarSucursales);
   const clientes = useMemo(() => {
     const m = new Map();
-    (ventas || []).forEach((p) => { const k = p.cliente.telefono || p.cliente.nombre; const c = m.get(k) || { ...p.cliente, compras: 0, total: 0, ultima: p.fecha }; c.compras += 1; c.total += monto(p); if (p.fecha > c.ultima) c.ultima = p.fecha; m.set(k, c); });
+    (ventas || []).filter(compraCompletada).forEach((p) => { const k = p.cliente.telefono || p.cliente.nombre; const c = m.get(k) || { ...p.cliente, compras: 0, total: 0, ultima: p.fecha }; c.compras += 1; c.total += monto(p); if (p.fecha > c.ultima) c.ultima = p.fecha; m.set(k, c); });
     return [...m.values()].sort((a, b) => b.ultima.localeCompare(a.ultima));
   }, [ventas]);
-  const proximas = (citas || []).filter((c) => c.fecha >= new Date().toISOString().slice(0, 10)).sort((a, b) => `${a.fecha}${a.hora}`.localeCompare(`${b.fecha}${b.hora}`));
+  const proximas = (citas || []).filter((c) => (c.estado || 'pendiente') === 'pendiente' && c.fecha >= new Date().toISOString().slice(0, 10)).sort((a, b) => `${a.fecha}${a.hora}`.localeCompare(`${b.fecha}${b.hora}`));
   return (
     <div className="col panel-pagina">
       <div className="cabecera"><h1 className="t-h1">Mis clientes</h1><p className="t-peq suave">{clientes.length} clientes · {proximas.length} visitas agendadas</p></div>

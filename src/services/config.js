@@ -24,9 +24,9 @@ export const VERSION_DB_LOCAL = 5; // súbelo cuando cambie db.semilla.json (p. 
 // porque Gmail y Outlook no pueden ver imágenes de localhost.
 export const URL_PUBLICA = import.meta.env.VITE_URL_PUBLICA || 'https://camiloalbertleon.github.io/Cell-The-End/';
 export const NOMBRE_TIENDA = 'Cel The End';
-export const TELEFONO_TIENDA = '809-525-0101';
-export const WHATSAPP_TIENDA = '829-525-0101';
-export const CORREO_SOPORTE = 'soporte@celtheend.do';
+export const TELEFONO_TIENDA = '849-388-8127';
+export const WHATSAPP_TIENDA = '829-017-9696';
+export const CORREO_SOPORTE = '2024-0379@unad.edu.do';
 export const HORARIO = 'Lun a Sáb · 8:30 a. m. – 7:00 p. m.';
 
 export const COSTO_ENVIO = 350;

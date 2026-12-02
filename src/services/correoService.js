@@ -138,6 +138,20 @@ export async function avisarFinanciamiento(pedido, estado) {
   return enviarCorreo({ para: pedido.cliente.correo, nombre: pedido.cliente.nombre, asunto, html, tipo: 'financiamiento', ref: pedido.codigo });
 }
 
+// Respuesta a una solicitud para vender (siempre se avisa: es la respuesta que espera)
+export async function avisarSolicitud(solicitud, aprobada, mensaje) {
+  if (!solicitud.correo) return null;
+  const { asunto, html } = P.correoSolicitud(solicitud, aprobada, mensaje);
+  return enviarCorreo({ para: solicitud.correo, nombre: solicitud.nombre, asunto, html, tipo: 'solicitud', ref: `solicitud-${solicitud.id}` });
+}
+
+// Cambio de fecha o cancelación de una visita agendada
+export async function avisarCita(cita, tipo, mensaje, sucursal) {
+  if (!cita.correo) return null;
+  const { asunto, html } = P.correoCita(cita, tipo, mensaje, sucursal);
+  return enviarCorreo({ para: cita.correo, nombre: cita.nombre, asunto, html, tipo: 'cita', ref: `cita-${cita.id}` });
+}
+
 export async function avisarBienvenida(usuario) {
   const cfg = await obtenerConfigCorreo();
   if (!cfg.automaticos.bienvenida) return null;

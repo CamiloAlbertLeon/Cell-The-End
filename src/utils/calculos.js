@@ -35,3 +35,12 @@ export function cuotaDesde(monto, planes = []) {
   if (!planes.length) return 0;
   return Math.min(...planes.map((p) => calcularPlan(monto, p).cuota));
 }
+
+/**
+ * Una compra cuenta (en gastos del cliente, ventas y comisiones) solo si se pagó,
+ * no se canceló y, si es financiada, el financiamiento fue aprobado.
+ */
+export function compraCompletada(p) {
+  if (!p?.pagado || p.estado === 'cancelado') return false;
+  return !p.financiamiento || p.financiamiento.estado === 'aprobado';
+}

@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { reglas, validar, mascaras } from '../utils/validacion.js';
-import { ENVIO_GRATIS_DESDE } from '../services/config.js';
+import { ENVIO_GRATIS_DESDE, CORREO_SOPORTE, WHATSAPP_TIENDA } from '../services/config.js';
 import { moneda } from '../utils/formato.js';
 import Icono from '../components/Icono.jsx';
 import { Campo, CampoClave, ImagenProducto, Logo, MensajeError } from '../components/Comunes.jsx';
@@ -70,7 +70,7 @@ export function Login() {
         <CampoClave etiqueta="Contraseña" error={errores.clave} autoComplete="current-password" value={f.clave} onChange={(e) => setF({ ...f, clave: e.target.value })} placeholder="••••••••" />
         <div className="fila entre">
           <label className="casilla"><input type="checkbox" checked={f.recordar} onChange={(e) => setF({ ...f, recordar: e.target.checked })} />Recordarme</label>
-          <button type="button" className="btn btn--texto acento t-peq-f" onClick={() => mostrar('Escríbenos a soporte@celtheend.do o por WhatsApp y te ayudamos a recuperar tu cuenta.', 'info')}>¿Olvidaste tu contraseña?</button>
+          <button type="button" className="btn btn--texto acento t-peq-f" onClick={() => mostrar(`Escríbenos a ${CORREO_SOPORTE} o por WhatsApp al ${WHATSAPP_TIENDA} y te ayudamos a recuperar tu cuenta.`, 'info')}>¿Olvidaste tu contraseña?</button>
         </div>
         <button className="btn btn--primario btn--bloque" disabled={enviando}>{enviando ? <><span className="spinner spinner--claro" />Entrando…</> : 'Iniciar sesión'}</button>
         <div className="separador-o"><span>o</span></div>

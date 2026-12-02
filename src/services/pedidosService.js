@@ -131,7 +131,24 @@ export async function listarPedidos({ ids, clienteId, vendedorId } = {}) {
   return lista.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 }
 
+export { compraCompletada } from '../utils/calculos.js';
+
+// Si un pedido pagado se cancela (o se rechaza su financiamiento), los equipos vuelven al stock
+async function devolverStock(pedido) {
+  if (!pedido.pagado || pedido.stockDevuelto) return false;
+  const detalles = await api.list('detallesPedido', { pedidoId: pedido.id });
+  for (const d of detalles) {
+    try {
+      const v = await api.get('variantes', d.varianteId);
+      await api.update('variantes', d.varianteId, { stock: (Number(v.stock) || 0) + d.cantidad });
+    } catch { /* variante borrada o sin permiso: se sigue con las demás */ }
+  }
+  await api.update('pedidos', pedido.id, { stockDevuelto: true });
+  return true;
+}
+
 export async function cambiarEstadoPedido(id, estado) {
+  if (estado === 'cancelado') await devolverStock(await api.get('pedidos', id));
   const p = await api.update('pedidos', id, { estado });
   avisarEstado(p, estado).catch(() => {});
   await notificar(p.clienteId, { titulo: `Pedido ${ESTADOS_PEDIDO[estado]?.nombre.toLowerCase() || estado}`, mensaje: `Tu pedido ${p.codigo} ahora está: ${ESTADOS_PEDIDO[estado]?.nombre || estado}.`, tipo: estado === 'cancelado' ? 'error' : 'info', enlace: '/mis-pedidos', categoria: 'pedidos' });
@@ -142,7 +159,9 @@ export async function cambiarEstadoPedido(id, estado) {
 export async function resolverFinanciamiento(id, estado, usuario) {
   if (usuario?.rol !== 'admin') throw new Error('Solo administración puede aprobar o rechazar financiamientos.');
   const p = await api.get('pedidos', id);
-  const act = await api.update('pedidos', id, { financiamiento: { ...p.financiamiento, estado } });
+  // Sin financiamiento no hay venta: el pedido se cancela y los equipos vuelven al stock
+  if (estado === 'rechazado') await devolverStock(p);
+  const act = await api.update('pedidos', id, { financiamiento: { ...p.financiamiento, estado }, ...(estado === 'rechazado' ? { estado: 'cancelado' } : {}) });
   avisarFinanciamiento(act, estado).catch(() => {});
   await notificar(p.clienteId, { titulo: `Financiamiento ${ESTADOS_FINANCIAMIENTO[estado].nombre.toLowerCase()}`, mensaje: estado === 'aprobado' ? `Tu financiamiento del pedido ${p.codigo} fue aprobado. Pagarás ${p.financiamiento.meses} cuotas.` : `Tu financiamiento del pedido ${p.codigo} no fue aprobado. Comunícate con tu sucursal.`, tipo: estado === 'aprobado' ? 'exito' : 'error', enlace: '/mis-pedidos', categoria: 'pagos' });
   if (p.vendedorId) await notificar(p.vendedorId, { titulo: `Crédito ${ESTADOS_FINANCIAMIENTO[estado].nombre.toLowerCase()}`, mensaje: `Administración resolvió el financiamiento de ${p.cliente.nombre} (${p.codigo}).`, tipo: estado === 'aprobado' ? 'exito' : 'error', enlace: '/ventas/financiamientos' });

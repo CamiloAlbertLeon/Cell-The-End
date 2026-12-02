@@ -144,7 +144,7 @@ function ModalCita({ abierto, onCerrar, sucursal, usuario, onListo }) {
     const er = validar(f, { nombre: [reglas.nombre], telefono: [reglas.telefono], fecha: [reglas.requerido], hora: [reglas.requerido] }); setE(er);
     if (Object.keys(er).length) return;
     setEnviando(true);
-    try { await agendarCita({ ...f, usuarioId: usuario?.id || null, sucursalId: sucursal?.id }); onListo(); } finally { setEnviando(false); }
+    try { await agendarCita({ ...f, usuarioId: usuario?.id || null, correo: usuario?.correo || null, sucursalId: sucursal?.id }); onListo(); } finally { setEnviando(false); }
   }
   return (
     <Modal abierto={abierto} titulo="Agendar visita" onCerrar={onCerrar}>

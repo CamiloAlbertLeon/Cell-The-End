@@ -13,11 +13,12 @@ import { api } from './api.js';
 import { notificar } from './notificacionesService.js';
 import { enviarCorreo, obtenerConfigCorreo, correoConectado } from './correoService.js';
 import { correoAnuncio } from './plantillasCorreo.js';
+import { compraCompletada } from '../utils/calculos.js';
 
 export const AUDIENCIAS = {
   todos: { nombre: 'Todos los usuarios', descripcion: 'Aviso en la app para todas las cuentas' },
   suscritos: { nombre: 'Suscritos a avisos por correo', descripcion: 'Solo quienes activaron "Promociones y anuncios por correo"' },
-  clientes: { nombre: 'Clientes con compras', descripcion: 'Personas con al menos un pedido pagado' },
+  clientes: { nombre: 'Clientes con compras', descripcion: 'Personas con al menos una compra completada' },
 };
 export const ESTADOS_ANUNCIO = {
   borrador: { nombre: 'Borrador', tono: 'neutro' },
@@ -67,7 +68,7 @@ export async function destinatarios(anuncio) {
   let base = usuarios;
   if (anuncio.audiencia === 'suscritos') base = usuarios.filter(quiereCorreoOfertas);
   if (anuncio.audiencia === 'clientes') {
-    const pagados = new Set((await api.list('pedidos')).filter((p) => p.pagado && p.clienteId).map((p) => String(p.clienteId)));
+    const pagados = new Set((await api.list('pedidos')).filter((p) => compraCompletada(p) && p.clienteId).map((p) => String(p.clienteId)));
     base = usuarios.filter((u) => pagados.has(String(u.id)));
   }
   const esPromo = anuncio.tipo === 'promocion';
@@ -80,7 +81,7 @@ export async function destinatarios(anuncio) {
 
 export async function resumenAudiencias() {
   const usuarios = await api.list('usuarios');
-  const pagados = new Set((await api.list('pedidos')).filter((p) => p.pagado && p.clienteId).map((p) => String(p.clienteId)));
+  const pagados = new Set((await api.list('pedidos')).filter((p) => compraCompletada(p) && p.clienteId).map((p) => String(p.clienteId)));
   return { todos: usuarios.length, suscritos: usuarios.filter(quiereCorreoOfertas).length, clientes: usuarios.filter((u) => pagados.has(String(u.id))).length };
 }
 

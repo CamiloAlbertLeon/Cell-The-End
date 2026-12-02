@@ -34,6 +34,7 @@ import AdminClientes from './pages/admin/AdminClientes.jsx';
 import AdminAnuncios from './pages/admin/AdminAnuncios.jsx';
 import AdminAnuncioForm from './pages/admin/AdminAnuncioForm.jsx';
 import AdminCorreos from './pages/admin/AdminCorreos.jsx';
+import AdminCitas from './pages/admin/AdminCitas.jsx';
 // 18 ventas
 import { VentasResumen, VentasNueva, VentasHistorial, VentasFinanciamientos, VentasClientes } from './pages/ventas/Ventas.jsx';
 import NoEncontrado from './pages/NoEncontrado.jsx';
@@ -43,6 +44,7 @@ const MENU_ADMIN = [
   { a: '/admin/productos', icono: 'caja', texto: 'Productos' },
   { a: '/admin/pedidos', icono: 'recibo', texto: 'Pedidos' },
   { a: '/admin/clientes', icono: 'usuarios', texto: 'Clientes' },
+  { a: '/admin/citas', icono: 'calendario', texto: 'Citas' },
   { a: '/admin/anuncios', icono: 'megafono', texto: 'Anuncios' },
   { a: '/admin/correos', icono: 'correo', texto: 'Correos' },
 ];
@@ -97,6 +99,7 @@ export default function App() {
         <Route path="anuncios/nuevo" element={<AdminAnuncioForm />} />
         <Route path="anuncios/:id" element={<AdminAnuncioForm key="editar-anuncio" />} />
         <Route path="correos" element={<AdminCorreos />} />
+        <Route path="citas" element={<AdminCitas />} />
       </Route>
 
       <Route path="/ventas" element={<RequiereRol roles={['vendedor', 'admin']}><LayoutPanel etiqueta="Apartado de ventas" enlaces={MENU_VENTAS} /></RequiereRol>}>

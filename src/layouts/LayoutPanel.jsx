@@ -31,6 +31,7 @@ export default function LayoutPanel({ etiqueta, enlaces }) {
       </nav>
       <hr className="divisor" />
       <nav className="panel__nav">
+        <NavLink to="/cuenta/preferencias" className="panel__enlace"><Icono nombre="ajustes" tamano={18} />Apariencia</NavLink>
         <Link to="/inicio" className="panel__enlace"><Icono nombre="tienda" tamano={18} />Ver tienda</Link>
         <button className="panel__enlace peligro" onClick={() => { navegar('/login', { replace: true }); cerrarSesion(); }}><Icono nombre="salir" tamano={18} />Cerrar sesión</button>
       </nav>

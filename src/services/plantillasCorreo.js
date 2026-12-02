@@ -154,6 +154,38 @@ ${boton('Ver celulares', urlPagina('/catalogo'))}`,
   };
 }
 
+// ---------- Respuesta a una solicitud para vender ----------
+export function correoSolicitud(solicitud, aprobada, mensaje) {
+  const nombre = esc((solicitud.nombre || '').split(' ')[0]);
+  return {
+    asunto: aprobada ? '¡Ya eres vendedor de Cel The End!' : 'Respuesta a tu solicitud para vender',
+    html: plantilla({
+      preheader: aprobada ? 'Tu solicitud fue aprobada' : 'Tenemos una respuesta a tu solicitud',
+      contenido: aprobada
+        ? `${h1(`¡Bienvenido al equipo, ${nombre}!`)}${p(esc(mensaje))}${boton('Ir a mi apartado de ventas', urlPagina('/ventas'), C.exito)}`
+        : `${h1(`Hola, ${nombre}`)}${caja(`<span style="color:${C.tinta};white-space:pre-line">${esc(mensaje)}</span>`)}${boton('Ver mi solicitud', urlPagina('/vender'))}`,
+      pie: 'Recibes este correo porque enviaste una solicitud para vender con Cel The End.',
+    }),
+  };
+}
+
+// ---------- Cita en sucursal: cambio o cancelación ----------
+export function correoCita(cita, tipo, mensaje, sucursal = '') {
+  const cuando = `${cita.fecha} a las ${cita.hora}`;
+  const textos = {
+    reprogramada: ['Tu visita cambió de fecha', `Tu visita a ${esc(sucursal || 'la sucursal')} ahora es el <b style="color:${C.tinta}">${esc(cuando)}</b>.`],
+    cancelada: ['Tu visita fue cancelada', `Cancelamos tu visita del ${esc(cuando)}${sucursal ? ` en ${esc(sucursal)}` : ''}.`],
+  }[tipo];
+  return {
+    asunto: `${textos[0]} · Cel The End`,
+    html: plantilla({
+      preheader: textos[0],
+      contenido: `${h1(textos[0])}${p(textos[1])}${mensaje ? caja(`<span style="color:${C.tinta};white-space:pre-line">${esc(mensaje)}</span>`) : ''}${boton(tipo === 'cancelada' ? 'Agendar otra visita' : 'Ver financiamiento', urlPagina('/financiamiento'))}`,
+      pie: 'Recibes este correo porque agendaste una visita en Cel The End.',
+    }),
+  };
+}
+
 // ---------- 5. Anuncio o promoción ----------
 export function correoAnuncio(anuncio, usuario = null) {
   const img = urlImagen(anuncio.imagen);
