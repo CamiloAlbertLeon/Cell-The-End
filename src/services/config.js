@@ -10,6 +10,9 @@ export const API_URL = import.meta.env.VITE_API_URL || '/api';
 export const CLAVE_DB_LOCAL = 'celtheend_db';
 export const VERSION_DB_LOCAL = 5; // súbelo cuando cambie db.semilla.json (p. ej. imágenes nuevas)
 
+// Dirección pública de la tienda (GitHub Pages). Los correos cargan desde aquí el logo y las fotos,
+// porque Gmail y Outlook no pueden ver imágenes de localhost.
+export const URL_PUBLICA = import.meta.env.VITE_URL_PUBLICA || 'https://camiloalbertleon.github.io/Cell-The-End/';
 export const NOMBRE_TIENDA = 'Cel The End';
 export const TELEFONO_TIENDA = '809-525-0101';
 export const WHATSAPP_TIENDA = '829-525-0101';

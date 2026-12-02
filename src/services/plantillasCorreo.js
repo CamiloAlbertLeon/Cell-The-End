@@ -2,7 +2,7 @@
 // PLANTILLAS DE CORREO (HTML con estilos en línea, compatibles con
 // Gmail, Outlook y apps de correo). Cada función devuelve { asunto, html }.
 // ============================================================
-import { NOMBRE_TIENDA, CORREO_SOPORTE, TELEFONO_TIENDA, ESTADOS_PEDIDO, METODOS_PAGO } from './config.js';
+import { NOMBRE_TIENDA, URL_PUBLICA, CORREO_SOPORTE, TELEFONO_TIENDA, ESTADOS_PEDIDO, METODOS_PAGO } from './config.js';
 import { moneda, fecha, fechaDia } from '../utils/formato.js';
 
 const C = { azul: '#2B59E8', azulOsc: '#1F45C2', azulClaro: '#EEF3FF', morado: '#7B3FE4', moradoClaro: '#F4EFFF', tinta: '#121A3D', suave: '#586179', borde: '#E2E6F2', fondo: '#F6F8FF', exito: '#13865A', exitoClaro: '#E4F6EE', aviso: '#A35F00', avisoClaro: '#FFF3DC', error: '#C8324A', errorClaro: '#FDE8EC' };
@@ -16,8 +16,13 @@ function base() {
   return window.location.href.split('#')[0].replace(/index\.html$/, '');
 }
 export const urlPagina = (ruta = '/') => `${base()}#${ruta}`;
+// Las imágenes se piden a la página pública: desde localhost el correo no las podría mostrar
+function baseImagenes() {
+  const b = base();
+  return !b || /^https?:\/\/(localhost|127\.|0\.0\.0\.0|192\.168\.)/.test(b) ? URL_PUBLICA : b;
+}
 // Las fotos subidas como data URL no se pueden incrustar en un correo
-export const urlImagen = (src) => (!src || String(src).startsWith('data:') ? null : /^https?:/.test(src) ? src : new URL(src, base() || 'http://localhost/').href);
+export const urlImagen = (src) => (!src || String(src).startsWith('data:') ? null : /^https?:/.test(src) ? src : new URL(String(src).replace(/^\.?\//, ''), baseImagenes()).href);
 
 function boton(texto, url, color = C.azul) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0"><tr><td style="background:${color};border-radius:999px">
@@ -25,9 +30,8 @@ function boton(texto, url, color = C.azul) {
 }
 
 function plantilla({ preheader = '', contenido, pie = '' }) {
-  const logo = `<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="background:${C.azul};border-radius:10px;width:34px;height:34px" align="center" valign="middle"><div style="width:11px;height:17px;border:2px solid #ffffff;border-radius:4px;margin:0 auto"></div></td>
-<td style="padding-left:10px;font-family:${FUENTE};font-size:20px;font-weight:800;color:${C.tinta}">Cel The <span style="color:${C.morado}">End</span></td></tr></table>`;
+  // Logo en PNG (los correos no muestran SVG). Si el correo bloquea imágenes, se lee el texto alternativo.
+  const logo = `<a href="${esc(urlPagina('/inicio'))}" style="text-decoration:none"><img src="${esc(urlImagen('img/app/logo-completo-claro.png'))}" width="186" height="45" alt="Cel The End" style="display:block;border:0;outline:none;width:186px;height:45px;font-family:${FUENTE};font-size:22px;font-weight:800;color:${C.tinta}"></a>`;
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(NOMBRE_TIENDA)}</title></head>
 <body style="margin:0;padding:0;background:${C.fondo}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>

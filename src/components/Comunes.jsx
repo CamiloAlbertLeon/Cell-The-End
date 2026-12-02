@@ -5,13 +5,14 @@
 import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icono from './Icono.jsx';
+import LogoIcono from './LogoIcono.jsx';
 import { ESTADOS_FINANCIAMIENTO, ESTADOS_PEDIDO } from '../services/config.js';
 import { moneda } from '../utils/formato.js';
 
 export function Logo({ grande = false }) {
   return (
     <span className={`logo ${grande ? 'logo--grande' : ''}`}>
-      <span className="logo__marca" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M11 18h2" /></svg></span>
+      <span className="logo__marca" aria-hidden="true"><LogoIcono /></span>
       <span className="logo__texto">Cel The <b>End</b></span>
     </span>
   );

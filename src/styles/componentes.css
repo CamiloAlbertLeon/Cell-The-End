@@ -4,7 +4,19 @@
 
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; color: var(--tinta); white-space: nowrap; }
-.logo__marca { width: 36px; height: 36px; border-radius: 10px; background: var(--azul-600); display: grid; place-items: center; flex-shrink: 0; }
+.logo__marca { width: 36px; height: 36px; display: grid; place-items: center; flex-shrink: 0; }
+.logo-icono { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Los fragmentos se separan un poco al pasar el mouse y flotan en la pantalla de inicio */
+.logo-icono .cte-f { transform-box: fill-box; transform-origin: center; transition: transform .35s ease; }
+a:hover .logo-icono .cte-f1, .logo--grande .cte-f1 { transform: translate(1.5px, -1px) rotate(8deg); }
+a:hover .logo-icono .cte-f2, .logo--grande .cte-f2 { transform: translate(1.5px, -1px) rotate(-10deg); }
+a:hover .logo-icono .cte-f3, .logo--grande .cte-f3 { transform: translate(1.5px, 1px) rotate(7deg); }
+a:hover .logo-icono .cte-f5, a:hover .logo-icono .cte-f6, a:hover .logo-icono .cte-f7 { transform: translateX(2.5px); }
+.logo--grande .cte-fragmentos .cte-f { animation: cte-flotar 2.4s ease-in-out infinite alternate; }
+.logo--grande .cte-f2, .logo--grande .cte-f6, .logo--grande .cte-f9 { animation-delay: -.8s; }
+.logo--grande .cte-f3, .logo--grande .cte-f7, .logo--grande .cte-f11 { animation-delay: -1.6s; }
+@keyframes cte-flotar { from { transform: translate(0, 0) rotate(0); } to { transform: translate(2.5px, -1.5px) rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .logo-icono .cte-f { animation: none !important; transition: none; } }
 .logo__texto b { color: var(--morado-600); font-weight: 800; }
 .logo--grande { transform: scale(1.7); transform-origin: center; }
 
