@@ -37,6 +37,7 @@ import AdminCorreos from './pages/admin/AdminCorreos.jsx';
 // 18 ventas
 import { VentasResumen, VentasNueva, VentasHistorial, VentasFinanciamientos, VentasClientes } from './pages/ventas/Ventas.jsx';
 import NoEncontrado from './pages/NoEncontrado.jsx';
+import Migrar from './pages/Migrar.jsx';
 
 const MENU_ADMIN = [
   { a: '/admin/productos', icono: 'caja', texto: 'Productos' },
@@ -58,6 +59,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Splash />} />
+      <Route path="/migrar" element={<Migrar />} />
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Registro />} />
 

@@ -83,8 +83,7 @@ export async function pagarPedido(id) {
   const problemas = await verificarStock(detalles);
   if (problemas.length) throw new Error(`No se pudo completar el pago. ${problemas.join(' · ')}`);
   for (const d of detalles) {
-    const v = await api.get('variantes', d.varianteId);
-    await api.update('variantes', d.varianteId, { stock: v.stock - d.cantidad });
+    await api.descontarStock(d.varianteId, d.cantidad);
   }
   const actualizado = await api.update('pedidos', id, { estado: 'pagado', pagado: true, fechaPago: new Date().toISOString() });
   if (pedido.canal === 'web') {

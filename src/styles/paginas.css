@@ -327,3 +327,14 @@
 }
 @media (max-width: 420px) { .banner-promo__accion { flex-direction: column; align-items: stretch; } .banner-promo__accion .btn { width: 100%; } }
 .banner-promo .etiqueta { white-space: normal; text-align: left; }
+
+/* ---------- Pasar datos a Supabase ---------- */
+.migrar { min-height: 100vh; background: var(--fondo); display: flex; justify-content: center; padding: 40px 16px; }
+.migrar__caja { width: 100%; max-width: 640px; }
+.migrar__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 20px; }
+.migrar__lista li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--borde); font-size: 14px; }
+.migrar__pasos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+.aviso-migrar { gap: 6px; }
+.aviso-migrar--error { border-color: var(--error-500, #e5484d); background: var(--error-50, #fff0f0); }
+.aviso-migrar--ok { border-color: var(--exito-500, #2f9e6b); }
+.aviso-migrar code { font-size: 13px; }

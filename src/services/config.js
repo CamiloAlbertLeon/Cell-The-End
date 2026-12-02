@@ -5,6 +5,16 @@
 
 export const API_URL = import.meta.env.VITE_API_URL || '/api';
 
+// ---------- Base de datos en línea (Supabase) ----------
+// Con estos dos valores, todos los visitantes comparten los mismos datos.
+// Son públicos: están hechos para ir dentro de la página. La seguridad la
+// ponen los permisos de supabase/esquema.sql (RLS).
+// Para volver a usar db.json (sin Supabase), pon VITE_SUPABASE_URL= vacío en .env.
+export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? 'https://vmzyeteoqxnhpenrfuqe.supabase.co';
+export const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY ?? 'sb_publishable_z7lajXnWzjDiwhgS6NPl7w_edQm1KRa';
+export const USA_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
+export const BUCKET_IMAGENES = 'imagenes';
+
 // Base de datos en el navegador (modo local, p. ej. GitHub Pages).
 // Si cambias db.semilla.json y quieres que se recargue, sube la versión.
 export const CLAVE_DB_LOCAL = 'celtheend_db';

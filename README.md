@@ -57,20 +57,33 @@ También puedes crear tu propia cuenta en **Crear cuenta**.
 
 ---
 
-## Cómo se guardan los datos (sin base de datos externa)
+## Cómo se guardan los datos
 
 ```
-src/services/api.js   ← única puerta de entrada a los datos
-   ├── httpBackend.js  → json-server → escribe en db.json        (npm run dev)
-   └── localBackend.js → localStorage del navegador              (GitHub Pages / sin servidor)
+src/services/api.js       ← única puerta de entrada a los datos
+   ├── supabaseBackend.js  → Supabase (base de datos en línea, compartida)   ← la tienda publicada
+   ├── httpBackend.js      → json-server → escribe en db.json               (npm run dev sin Supabase)
+   └── localBackend.js     → localStorage del navegador                     (sin Supabase ni servidor)
 ```
 
-- Al arrancar, `api.js` comprueba si `json-server` responde. Si responde, todo se guarda en **`db.json`**; si no (por ejemplo en GitHub Pages), usa **localStorage**, sembrado con `db.semilla.json`.
-- Las **imágenes de productos** que sube el administrador se comprimen en el navegador (máx. 900 px, JPEG) y se guardan dentro de `db.json` como texto (*data URL*). También se puede indicar una ruta de imagen del proyecto, por ejemplo `img/galaxy-s25.jpg` dentro de `public/`.
+- **Con Supabase** (la URL y la clave pública están en `src/services/config.js` o en `.env`), todos los visitantes comparten los mismos datos: lo que un cliente compra desde su casa lo ve el admin en el panel.
+- **Contraseñas**: con Supabase las guarda **Supabase Auth**, cifradas. La tabla `usuarios` solo tiene el perfil. Se puede entrar con el correo o con el nombre de usuario (`admin123`).
+- **Permisos** (`supabase/esquema.sql`): el catálogo lo ve cualquiera; cada cliente ve solo sus pedidos y notificaciones; un vendedor edita solo sus productos; el admin gestiona todo. Nadie puede cambiarse el rol a sí mismo ni editar precios al comprar (el stock lo descuenta la base de datos).
+- **Fotos**: las que sube el admin o el vendedor se comprimen en el navegador (máx. 900 px) y se suben a **Supabase Storage** (carpeta `imagenes`). Sin Supabase se guardan dentro de `db.json` como *data URL*.
 - **Datos sensibles**: de la tarjeta, la cédula y la cuenta bancaria solo se guardan los **últimos dígitos**.
 - Las preferencias de apariencia se guardan en el navegador y, si hay sesión, también en el usuario.
 
-Colecciones de `db.json`: `productos`, `variantes`, `pedidos`, `detallesPedido`, `usuarios`, `sucursales`, `planesFinanciamiento`, `notificaciones`, `solicitudesVendedor`, `citas`, `anuncios`, `correos` (bandeja de salida) y `configuracion`.
+### Configurar Supabase (una sola vez)
+
+1. Crea un proyecto en [supabase.com](https://supabase.com) (plan Free). En **Authentication › Sign In / Providers › Email**, desactiva **Confirm email**.
+2. En **SQL Editor**, pega y corre `supabase/esquema.sql` (crea las tablas, los permisos y la carpeta de fotos).
+3. Copia la **Project URL** y la **publishable / anon key** (botón **Connect**) en `src/services/config.js` o en `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY`). Son públicas; nunca pongas la *secret / service_role key*.
+4. Abre la tienda con `npm run dev` y entra a **`/#/migrar`**: copia `db.json` (usuarios con sus contraseñas, productos, pedidos, anuncios y fotos) a Supabase.
+5. Sube los cambios a GitHub. La página publicada ya usa Supabase.
+
+> Plan Free de Supabase: 500 MB de base de datos y 1 GB de fotos. Si el proyecto pasa una semana sin visitas, Supabase lo pausa (avisa por correo antes) y se reactiva entrando al panel de Supabase.
+
+Colecciones (en Supabase, `detallesPedido` → `detalles_pedido`, `planesFinanciamiento` → `planes_financiamiento`, `solicitudesVendedor` → `solicitudes_vendedor`): `productos`, `variantes`, `pedidos`, `detallesPedido`, `usuarios`, `sucursales`, `planesFinanciamiento`, `notificaciones`, `solicitudesVendedor`, `citas`, `anuncios`, `correos` (bandeja de salida) y `configuracion`.
 
 ---
 

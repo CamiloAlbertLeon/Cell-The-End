@@ -22,9 +22,10 @@ export async function notificar(usuarioId, { titulo, mensaje, tipo = 'info', enl
 
 // Notifica a todos los usuarios con cierto rol (p. ej. todos los admin)
 export async function notificarRol(roles, datos) {
-  const lista = [].concat(roles);
-  const usuarios = await api.list('usuarios');
-  for (const u of usuarios.filter((x) => lista.includes(x.rol))) await notificar(u.id, datos);
+  // Los avisos no deben frenar la acción principal (p. ej. un visitante sin cuenta que agenda una cita)
+  try {
+    for (const id of await api.idsDeRol(roles)) await notificar(id, datos);
+  } catch (e) { console.warn('[Cel The End] No se pudo avisar al personal:', e.message); }
 }
 
 export async function listarNotificaciones(usuarioId) {

@@ -1,8 +1,8 @@
 // ============================================================
 // SESIÓN (login simulado con roles)
 // ============================================================
-// Guarda el id del usuario en localStorage y recarga sus datos de db.json
-// al abrir la app. Expone el usuario, su rol y las acciones de sesión.
+// Recupera la sesión al abrir la app (Supabase Auth, o el id guardado en
+// localStorage cuando se usa db.json). Expone el usuario, su rol y las acciones de sesión.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import * as usuarios from '../services/usuariosService.js';
 
@@ -16,8 +16,8 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let id = null;
     try { id = localStorage.getItem(CLAVE_SESION); } catch { /* sin localStorage */ }
-    if (!id) { setListo(true); return; }
-    usuarios.obtenerUsuario(id).then(setUsuario).catch(() => {
+    // Con Supabase la sesión la guarda Supabase Auth; sin él, el id guardado aquí
+    usuarios.recuperarSesion(id).then((u) => setUsuario(u || null)).catch(() => {
       try { localStorage.removeItem(CLAVE_SESION); } catch { /* */ }
     }).finally(() => setListo(true));
   }, []);
@@ -32,7 +32,7 @@ export function AuthProvider({ children }) {
 
   const iniciarSesion = useCallback(async (correo, clave) => { const u = await usuarios.iniciarSesion(correo, clave); guardarSesion(u); return u; }, []);
   const registrarse = useCallback(async (datos) => { const u = await usuarios.registrarse(datos); guardarSesion(u); return u; }, []);
-  const cerrarSesion = useCallback(() => guardarSesion(null), []);
+  const cerrarSesion = useCallback(() => { usuarios.cerrarSesion(); guardarSesion(null); }, []);
   const actualizar = useCallback(async (cambios) => {
     if (!usuario) return null;
     const u = await usuarios.actualizarUsuario(usuario.id, cambios); setUsuario(u); return u;
