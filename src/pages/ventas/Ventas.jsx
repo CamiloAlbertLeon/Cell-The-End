@@ -6,7 +6,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { useCargar } from '../../hooks/useCargar.js';
 import { crearPedido, listarPedidos, pagarPedido, cambiarEstadoPedido, compraCompletada } from '../../services/pedidosService.js';
 import { obtenerCatalogo, puedeGestionar } from '../../services/productosService.js';
-import { listarCitas, listarPlanes, listarSucursales } from '../../services/otrosServicios.js';
+import { listarCitas, listarPlanes, listarSucursales, marcarCitaAtendida } from '../../services/otrosServicios.js';
 import { COMISION_VENDEDOR, META_EQUIPOS_MES, METODOS_PAGO } from '../../services/config.js';
 import { calcularPlan } from '../../utils/calculos.js';
 import { enmascarar, fecha, moneda } from '../../utils/formato.js';
@@ -14,6 +14,7 @@ import { mascaras, reglas, validar } from '../../utils/validacion.js';
 import Icono from '../../components/Icono.jsx';
 import { Alerta, Campo, Cargando, Chip, EstadoFinanciamiento, EstadoPedido, EstadoVacio, ImagenProducto, MensajeError, SelectorCantidad } from '../../components/Comunes.jsx';
 import { ListaPedidosPanel } from '../admin/AdminPedidos.jsx';
+import { ModalReprogramar, ModalCancelar } from '../admin/AdminCitas.jsx';
 
 // Ventas del usuario (vendedor) o todas las de sucursal (admin)
 function useMisVentas() {
@@ -263,8 +264,16 @@ export function VentasFinanciamientos() {
 
 export function VentasClientes() {
   const { datos: ventas } = useMisVentas();
-  const { datos: citas } = useCargar(listarCitas);
+  const { datos: citas, recargar: recargarCitas } = useCargar(listarCitas);
   const { datos: sucursales } = useCargar(listarSucursales);
+  const { usuario } = useAuth();
+  const { mostrar } = useToast();
+  const [moviendo, setMoviendo] = useState(null);
+  const [cancelando, setCancelando] = useState(null);
+  async function atendida(c) {
+    try { await marcarCitaAtendida(c); mostrar(`Visita de ${c.nombre} marcada como atendida`, 'exito'); recargarCitas(); }
+    catch (e) { mostrar(e.message, 'error'); }
+  }
   const clientes = useMemo(() => {
     const m = new Map();
     (ventas || []).filter(compraCompletada).forEach((p) => { const k = p.cliente.telefono || p.cliente.nombre; const c = m.get(k) || { ...p.cliente, compras: 0, total: 0, ultima: p.fecha }; c.compras += 1; c.total += monto(p); if (p.fecha > c.ultima) c.ultima = p.fecha; m.set(k, c); });
@@ -275,10 +284,10 @@ export function VentasClientes() {
     <div className="col panel-pagina">
       <div className="cabecera"><h1 className="t-h1">Mis clientes</h1><p className="t-peq suave">{clientes.length} clientes · {proximas.length} visitas agendadas</p></div>
       <section className="tarjeta">
-        <h2 className="t-h3">Visitas agendadas</h2>
+        <div className="fila" style={{ justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}><h2 className="t-h3">Visitas agendadas</h2>{usuario?.rol === 'admin' && <Link to="/admin/citas" className="btn btn--texto acento t-peq-f">Ver todas las citas</Link>}</div>
         {!proximas.length ? <p className="t-peq suave">No hay visitas próximas. Los clientes pueden agendar desde "Planes de financiamiento".</p> : (
           <ul className="col" style={{ gap: 10, listStyle: 'none', margin: 0, padding: 0 }}>
-            {proximas.map((c) => <li key={c.id} className="cita"><span className="cita__fecha"><strong>{new Date(`${c.fecha}T12:00`).toLocaleDateString('es-DO', { day: '2-digit', month: 'short' })}</strong><small>{c.hora}</small></span><div className="col" style={{ gap: 0, flex: 1 }}><strong className="t-peq-f">{c.nombre} · {c.motivo}</strong><span className="t-etq suave">{c.telefono} · {sucursales?.find((s) => s.id === c.sucursalId)?.nombre}</span></div><a className="btn btn--suave btn--chico" href={`tel:+1${c.telefono.replace(/\D/g, '')}`}>Llamar</a></li>)}
+            {proximas.map((c) => <li key={c.id} className="cita"><span className="cita__fecha"><strong>{new Date(`${c.fecha}T12:00`).toLocaleDateString('es-DO', { day: '2-digit', month: 'short' })}</strong><small>{c.hora}</small></span><div className="col" style={{ gap: 0, flex: 1 }}><strong className="t-peq-f">{c.nombre} · {c.motivo}</strong><span className="t-etq suave">{c.telefono} · {sucursales?.find((s) => String(s.id) === String(c.sucursalId))?.nombre}{c.reprogramada ? ' · reprogramada' : ''}</span></div><div className="fila cita-admin__acciones"><a className="btn btn--suave btn--chico" href={`tel:+1${String(c.telefono || '').replace(/\D/g, '')}`}>Llamar</a><button className="btn btn--secundario btn--chico" onClick={() => setMoviendo(c)}><Icono nombre="calendario" tamano={16} />Cambiar día y hora</button><button className="btn btn--primario btn--chico" onClick={() => atendida(c)}><Icono nombre="check" tamano={16} grosor={2.5} />Atendida</button><button className="btn btn--suave btn--chico peligro" onClick={() => setCancelando(c)}>Cancelar</button></div></li>)}
           </ul>
         )}
       </section>
@@ -290,6 +299,8 @@ export function VentasClientes() {
           </table>
         </div>
       </div>
+      {moviendo && <ModalReprogramar cita={moviendo} sucursales={sucursales} onCerrar={() => setMoviendo(null)} onListo={() => { setMoviendo(null); recargarCitas(); }} />}
+      {cancelando && <ModalCancelar cita={cancelando} onCerrar={() => setCancelando(null)} onListo={() => { setCancelando(null); recargarCitas(); }} />}
     </div>
   );
 }

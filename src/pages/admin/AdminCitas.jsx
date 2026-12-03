@@ -19,7 +19,7 @@ const FILTROS = [
   ['todas', 'Todas', () => true],
 ];
 
-function ModalReprogramar({ cita, sucursales, onCerrar, onListo }) {
+export function ModalReprogramar({ cita, sucursales, onCerrar, onListo }) {
   const { mostrar } = useToast();
   const [f, setF] = useState({ fecha: cita.fecha < hoy() ? hoy() : cita.fecha, hora: cita.hora, sucursalId: String(cita.sucursalId || ''), mensaje: '' });
   const [guardando, setGuardando] = useState(false);
@@ -48,7 +48,7 @@ function ModalReprogramar({ cita, sucursales, onCerrar, onListo }) {
   );
 }
 
-function ModalCancelar({ cita, onCerrar, onListo }) {
+export function ModalCancelar({ cita, onCerrar, onListo }) {
   const { mostrar } = useToast();
   const [mensaje, setMensaje] = useState('');
   const [guardando, setGuardando] = useState(false);
