@@ -23,23 +23,7 @@
         "img/productos/galaxy-s25-colores.webp"
       ],
       "vendedorId": null,
-      "vendedorNombre": null,
-      "fotosColor": [
-        {
-          "color": "Negro",
-          "colorHex": "#1f2230",
-          "imagenes": [
-            "img/productos/galaxy-s25-negro.webp"
-          ]
-        },
-        {
-          "color": "Azul hielo",
-          "colorHex": "#9fc3e6",
-          "imagenes": [
-            "img/productos/galaxy-s25-azul-hielo.webp"
-          ]
-        }
-      ]
+      "vendedorNombre": null
     },
     {
       "id": 2,
@@ -2761,8 +2745,8 @@
       "ciudad": "Bonao",
       "provincia": "Monseñor Nouel",
       "direccion": "Calle Duarte #45, Centro",
-      "telefono": "809-525-0101",
-      "whatsapp": "829-525-0101",
+      "telefono": "849-388-8127",
+      "whatsapp": "829-017-9696",
       "horario": "Lun a Sáb 8:30 a. m. – 7:00 p. m.",
       "mapa": {
         "x": 338,
@@ -2776,8 +2760,8 @@
       "ciudad": "La Vega",
       "provincia": "La Vega",
       "direccion": "Av. Pedro A. Rivera #120",
-      "telefono": "809-573-0202",
-      "whatsapp": "829-573-0202",
+      "telefono": "849-388-8127",
+      "whatsapp": "829-017-9696",
       "horario": "Lun a Sáb 8:30 a. m. – 7:00 p. m.",
       "mapa": {
         "x": 314,
@@ -2791,8 +2775,8 @@
       "ciudad": "Santiago",
       "provincia": "Santiago",
       "direccion": "Av. Juan Pablo Duarte #78",
-      "telefono": "809-582-0303",
-      "whatsapp": "829-582-0303",
+      "telefono": "849-388-8127",
+      "whatsapp": "829-017-9696",
       "horario": "Lun a Sáb 9:00 a. m. – 8:00 p. m. · Dom 10:00 a. m. – 2:00 p. m.",
       "mapa": {
         "x": 280,
@@ -2806,8 +2790,8 @@
       "ciudad": "Santo Domingo",
       "provincia": "Distrito Nacional",
       "direccion": "Av. Winston Churchill #300, Piantini",
-      "telefono": "809-555-0404",
-      "whatsapp": "829-555-0404",
+      "telefono": "849-388-8127",
+      "whatsapp": "829-017-9696",
       "horario": "Lun a Sáb 9:00 a. m. – 8:00 p. m. · Dom 10:00 a. m. – 4:00 p. m.",
       "mapa": {
         "x": 434,
@@ -2940,7 +2924,7 @@
       "nombre": "Plan Corto",
       "meses": 6,
       "inicial": 0.2,
-      "recargo": 0,
+      "recargo": 0.0,
       "destacado": true
     },
     {
@@ -3200,6 +3184,57 @@
           "estado": true,
           "financiamiento": true,
           "bienvenida": true
+          ,
+  "usuarios": [
+    { "id": 1, "nombre": "Admin Celumax", "correo": "admin@celumax.do", "clave": "123", "rol": "admin", "activo": true },
+    { "id": 2, "nombre": "Laura Méndez", "correo": "laura@celumax.do", "clave": "123", "rol": "vendedor", "activo": true },
+    { "id": 3, "nombre": "Carlos Analista", "correo": "analista@celumax.do", "clave": "123", "rol": "analista", "activo": true },
+    { "id": 4, "nombre": "Ana Cobradora", "correo": "cobrador@celumax.do", "clave": "123", "rol": "cobrador", "activo": true },
+    { "id": 5, "nombre": "Cliente Demo", "correo": "cliente@celumax.do", "clave": "123", "rol": "cliente", "activo": true }
+  ],
+  "clientes": [
+    {
+      "id": 1,
+      "usuarioId": 5,
+      "nombre": "Cliente Demo",
+      "correo": "cliente@celumax.do",
+      "telefono": "809-555-0199",
+      "direccion": "Bonao, Rep. Dom.",
+      "sucursalId": 1
+    }
+  ],
+  "sucursales": [
+    {
+      "id": 1,
+      "nombre": "Sucursal Principal",
+      "ciudad": "Bonao",
+      "direccion": "Av. Duarte #120",
+      "fija": true
+    }
+  ],
+  "notificaciones": [
+    {
+      "id": 1,
+      "usuarioId": 5,
+      "titulo": "Cuenta lista",
+      "mensaje": "Tu cuenta de cliente está activa en Celumax RD.",
+      "leida": false,
+      "fecha": "2026-12-02T12:00:00.000Z"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": 1,
+      "clienteId": 1,
+      "clienteNombre": "Cliente Demo",
+      "total": 54900,
+      "estado": "pendiente",
+      "fecha": "2026-12-02T12:00:00.000Z",
+      "items": [
+        { "productoId": 1, "varianteId": 1, "nombre": "Galaxy S25 — 128 GB · Negro", "cantidad": 1, "precio": 54900 }
+      ]
+    }
+  ]
         }
       }
     }
