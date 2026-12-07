@@ -8,7 +8,8 @@
 // tabla usuarios solo tiene el perfil. Sin Supabase (db.json o navegador)
 // se usa el campo "clave" del propio registro.
 import { api } from './api.js';
-import { avisarBienvenida } from './correoService.js';
+import { avisarBienvenida, enviarCorreo } from './correoService.js';
+import { correoCodigo } from './plantillasCorreo.js';
 import { notificar } from './notificacionesService.js';
 import { USA_SUPABASE } from './config.js';
 import { supabase, errorLegible } from './supabaseCliente.js';
@@ -143,4 +144,76 @@ export async function cambiarRol(id, rol) {
   const u = await api.update('usuarios', id, { rol });
   await notificar(id, { titulo: 'Tu rol cambió', mensaje: `Ahora tu cuenta tiene el rol: ${rol}.`, tipo: 'info', enlace: rol === 'vendedor' ? '/ventas' : '/cuenta' });
   return sinClave(u);
+}
+
+// ============================================================
+// RECUPERAR LA CONTRASEÑA con un código de 6 dígitos por correo
+// ============================================================
+// Con Supabase: la base de datos genera el código, lo guarda cifrado y lo
+// manda por EmailJS (supabase/arreglo-3.sql). El navegador nunca lo ve.
+// Sin Supabase (db.json): el código se guarda cifrado en este navegador.
+async function rpcRecuperacion(nombre, params) {
+  const { data, error } = await supabase.rpc(nombre, params);
+  if (error) throw new Error(/function|schema cache|not find/i.test(error.message)
+    ? 'La recuperación de contraseña todavía no está activada en la tienda. Escríbenos por WhatsApp.'
+    : errorLegible(error));
+  if (!data?.ok) throw new Error(data?.error || 'No se pudo completar. Intenta de nuevo.');
+  return data;
+}
+
+const CLAVE_CODIGO_LOCAL = 'celtheend_codigo_recuperacion';
+async function huella(texto) {
+  const datos = new TextEncoder().encode(texto);
+  const h = await crypto.subtle.digest('SHA-256', datos);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function cuentaLocal(identificador) {
+  const t = identificador.trim().toLowerCase();
+  return (await api.list('usuarios')).find((u) => u.correo?.toLowerCase() === t || u.usuario?.toLowerCase() === t) || null;
+}
+const ocultarCorreo = (c) => String(c).replace(/^(.)[^@]*(@.*)$/, '$1•••$2');
+
+/** Paso 1: manda el código. Devuelve { correo } con el correo oculto (o null si la cuenta no existe). */
+export async function pedirCodigoRecuperacion(identificador) {
+  if (!identificador?.trim()) throw new Error('Escribe tu correo o tu usuario.');
+  if (USA_SUPABASE) return rpcRecuperacion('pedir_codigo_recuperacion', { identificador: identificador.trim() });
+  const u = await cuentaLocal(identificador);
+  if (!u) return { ok: true, correo: null };
+  const n = new Uint32Array(1); crypto.getRandomValues(n);
+  const codigo = String(n[0] % 1000000).padStart(6, '0');
+  sessionStorage.setItem(CLAVE_CODIGO_LOCAL, JSON.stringify({ id: u.id, hash: await huella(`${u.id}:${codigo}`), expira: Date.now() + 15 * 60000, intentos: 0 }));
+  const { asunto, html } = correoCodigo(u, codigo);
+  await enviarCorreo({ para: u.correo, nombre: u.nombre, asunto, html, tipo: 'recuperacion', ref: `usuario-${u.id}` });
+  return { ok: true, correo: ocultarCorreo(u.correo) };
+}
+
+async function revisarCodigoLocal(identificador, codigo) {
+  const u = await cuentaLocal(identificador);
+  let g = null;
+  try { g = JSON.parse(sessionStorage.getItem(CLAVE_CODIGO_LOCAL)); } catch { /* sin código */ }
+  if (!u || !g || g.id !== u.id || g.expira < Date.now()) throw new Error('El código venció. Pide uno nuevo.');
+  if (g.intentos >= 5) throw new Error('Demasiados intentos. Pide un código nuevo.');
+  if (await huella(`${u.id}:${String(codigo).trim()}`) !== g.hash) {
+    g.intentos += 1; sessionStorage.setItem(CLAVE_CODIGO_LOCAL, JSON.stringify(g));
+    throw new Error(g.intentos >= 5 ? 'Demasiados intentos. Pide un código nuevo.' : `El código no es correcto. Te quedan ${5 - g.intentos} intentos.`);
+  }
+  return u;
+}
+
+/** Paso 2: comprueba el código sin gastarlo. */
+export async function verificarCodigoRecuperacion(identificador, codigo) {
+  if (!/^\d{6}$/.test(String(codigo).trim())) throw new Error('El código tiene 6 números.');
+  if (USA_SUPABASE) return rpcRecuperacion('verificar_codigo_recuperacion', { identificador: identificador.trim(), codigo: String(codigo).trim() });
+  await revisarCodigoLocal(identificador, codigo);
+  return { ok: true };
+}
+
+/** Paso 3: cambia la contraseña con el código correcto. */
+export async function cambiarClaveConCodigo(identificador, codigo, nueva) {
+  if (String(nueva).length < 6) throw new Error('La contraseña debe tener al menos 6 caracteres.');
+  if (USA_SUPABASE) return rpcRecuperacion('cambiar_clave_con_codigo', { identificador: identificador.trim(), codigo: String(codigo).trim(), nueva });
+  const u = await revisarCodigoLocal(identificador, codigo);
+  await api.update('usuarios', u.id, { clave: nueva });
+  sessionStorage.removeItem(CLAVE_CODIGO_LOCAL);
+  return { ok: true };
 }

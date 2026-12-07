@@ -7,7 +7,7 @@ import LayoutPanel from './layouts/LayoutPanel.jsx';
 import { RequiereRol, RequiereSesion } from './components/Rutas.jsx';
 // 01–02
 import Splash from './pages/Splash.jsx';
-import { Login, Registro } from './pages/Acceso.jsx';
+import { Login, Registro, Recuperar } from './pages/Acceso.jsx';
 // 03–11 tienda
 import Inicio from './pages/Inicio.jsx';
 import Catalogo from './pages/Catalogo.jsx';
@@ -64,6 +64,7 @@ export default function App() {
       <Route path="/migrar" element={<Migrar />} />
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Registro />} />
+      <Route path="/recuperar" element={<Recuperar />} />
 
       <Route element={<LayoutTienda />}>
         <Route path="/inicio" element={<Inicio />} />

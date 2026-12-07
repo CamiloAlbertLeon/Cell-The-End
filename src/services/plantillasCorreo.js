@@ -154,6 +154,18 @@ ${boton('Ver celulares', urlPagina('/catalogo'))}`,
   };
 }
 
+// ---------- Código para cambiar la contraseña (solo sin Supabase; con Supabase lo arma la base de datos) ----------
+export function correoCodigo(usuario, codigo) {
+  return {
+    asunto: 'Tu código para cambiar la contraseña · Cel The End',
+    html: plantilla({
+      preheader: `Tu código es ${codigo}`,
+      contenido: `${h1(`Hola, ${esc((usuario.nombre || '').split(' ')[0])}`)}${p('Recibimos una solicitud para cambiar la contraseña de tu cuenta. Escribe este código en la tienda:')}<div style="text-align:center;margin:24px 0"><span style="display:inline-block;background:#EEF2FF;border-radius:12px;padding:16px 28px;font-size:34px;font-weight:bold;letter-spacing:10px;color:${C.azul}">${esc(codigo)}</span></div>${p('El código vence en <b>15 minutos</b>. Si no fuiste tú, ignora este correo: tu contraseña no cambia.')}`,
+      pie: 'Nunca te pediremos este código por teléfono ni por WhatsApp.',
+    }),
+  };
+}
+
 // ---------- Respuesta a una solicitud para vender ----------
 export function correoSolicitud(solicitud, aprobada, mensaje) {
   const nombre = esc((solicitud.nombre || '').split(' ')[0]);

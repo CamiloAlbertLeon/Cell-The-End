@@ -338,3 +338,13 @@
 .aviso-migrar--error { border-color: var(--error-500, #e5484d); background: var(--error-50, #fff0f0); }
 .aviso-migrar--ok { border-color: var(--exito-500, #2f9e6b); }
 .aviso-migrar code { font-size: 13px; }
+
+/* ---------- Recuperar contraseña ---------- */
+.pasos-recuperar { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.pasos-recuperar li { display: flex; align-items: center; gap: 6px; font-size: .8125rem; color: var(--texto-suave); }
+.pasos-recuperar li + li::before { content: ''; width: 16px; height: 1px; background: var(--borde); margin-right: 2px; }
+.pasos-recuperar li span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--fondo); border: 1px solid var(--borde); font-weight: 700; font-size: .75rem; }
+.pasos-recuperar li.es-actual { color: var(--texto); font-weight: 600; }
+.pasos-recuperar li.es-actual span { background: var(--azul-600); border-color: var(--azul-600); color: #fff; }
+.pasos-recuperar li.esta-hecho span { background: var(--exito-50, #e8f7ef); border-color: var(--exito-500, #2f9e6b); color: var(--exito-500, #2f9e6b); }
+.campo-codigo { font-size: 1.75rem !important; letter-spacing: .5em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
