@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useCargar } from '../../hooks/useCargar.js';
 import { cambiarRol, listarUsuarios } from '../../services/usuariosService.js';
-import { listarSolicitudes, listarSucursales, responderSolicitud, enlaceDocumento, MENSAJE_APROBADA, MENSAJE_RECHAZO } from '../../services/otrosServicios.js';
+import { listarSolicitudes, listarSucursales, responderSolicitud, MENSAJE_APROBADA, MENSAJE_RECHAZO } from '../../services/otrosServicios.js';
 import { listarPedidos, compraCompletada } from '../../services/pedidosService.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -10,31 +10,7 @@ import { ROLES } from '../../services/config.js';
 import { fecha, iniciales, moneda } from '../../utils/formato.js';
 import Icono from '../../components/Icono.jsx';
 import { Avatar, Cargando, EstadoVacio, Etiqueta, Modal, Segmentado } from '../../components/Comunes.jsx';
-
-// Hoja de vida adjunta: se abre con un enlace temporal (Supabase) o se descarga (db.json)
-function DocumentoAdjunto({ doc }) {
-  const { mostrar } = useToast();
-  const [abriendo, setAbriendo] = useState(false);
-  if (!doc) return <strong className="t-peq-f">No adjuntó</strong>;
-  if (typeof doc === 'string') return <span className="t-peq">{doc} <small className="suave">(enviada antes de que se guardaran los archivos)</small></span>;
-  async function abrir() {
-    const ventana = doc.datos ? null : window.open('', '_blank');
-    setAbriendo(true);
-    try {
-      const url = await enlaceDocumento(doc);
-      if (!url) throw new Error('No se encontró el archivo.');
-      if (ventana) { ventana.location.href = url; } else {
-        const a = document.createElement('a'); a.href = url; a.download = doc.nombre || 'hoja-de-vida'; document.body.appendChild(a); a.click(); a.remove();
-      }
-    } catch (e) { ventana?.close(); mostrar(e.message, 'error'); }
-    setAbriendo(false);
-  }
-  return (
-    <button type="button" className="btn btn--suave btn--chico documento" onClick={abrir} disabled={abriendo} title={doc.nombre}>
-      <Icono nombre="recibo" tamano={16} /><span className="documento__nombre">{abriendo ? 'Abriendo…' : doc.nombre}</span><small className="suave">{Math.max(1, Math.round((doc.tamano || 0) / 1024))} KB</small>
-    </button>
-  );
-}
+import DocumentoAdjunto from '../../components/DocumentoAdjunto.jsx';
 
 // Responder una solicitud con el mensaje automático o uno escrito por el admin
 function ModalResponder({ solicitud, aprobar, onCerrar, onListo }) {

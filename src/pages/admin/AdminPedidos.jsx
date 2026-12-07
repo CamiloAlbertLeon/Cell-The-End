@@ -7,14 +7,26 @@ import { listarSucursales } from '../../services/otrosServicios.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { ESTADOS_PEDIDO } from '../../services/config.js';
 import { fecha, moneda } from '../../utils/formato.js';
+import DocumentoAdjunto from '../../components/DocumentoAdjunto.jsx';
 import VistaPedido from '../../components/VistaPedido.jsx';
 import Icono from '../../components/Icono.jsx';
 import { Cargando, Chip, EstadoFinanciamiento, EstadoPedido, EstadoVacio } from '../../components/Comunes.jsx';
 
 function datosSolicitante(x) {
   const unir = (...v) => v.filter(Boolean).join(', ');
-  return [['Cédula', x.cedula], ['Residencia', unir(x.ciudad, x.provincia)], ['Vivienda', x.vivienda], ['Situación', x.situacionLaboral], ['Trabajo', x.lugarTrabajo],
-    ['Ingreso', x.ingresoMensual ? moneda(x.ingresoMensual) : ''], ['Banco', [x.banco, x.tipoCuenta].filter(Boolean).join(' · ')], ['Cuenta', x.cuenta], ['Nota', x.nota]].filter(([, v]) => v);
+  return [['Cédula', x.cedula], ['Cédula vence', x.vencimientoCedula], ['Residencia', unir(x.ciudad, x.provincia)], ['Vivienda', x.vivienda], ['Situación', x.situacionLaboral], ['Trabajo', x.lugarTrabajo],
+    ['Tiempo en el empleo', x.tiempoEmpleo], ['Ingreso mensual', x.ingresoMensual ? moneda(x.ingresoMensual) : ''], ['Banco', [x.banco, x.tipoCuenta].filter(Boolean).join(' · ')], ['Cuenta', x.cuenta], ['Titular', x.titular], ['Nota', x.nota]].filter(([, v]) => v);
+}
+
+// Documentos que subió el cliente (los pedidos viejos solo guardaban el nombre)
+function documentosSolicitante(x) {
+  const lista = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+  const cedula = lista(x.fotosCedula ?? x.fotoCedula);
+  const ingresos = lista(x.comprobantesIngreso ?? x.cartaTrabajo);
+  return [
+    ...cedula.map((d, i) => ({ doc: d, etiqueta: cedula.length > 1 ? `Cédula ${i === 0 ? '(frente)' : '(reverso)'}` : 'Cédula' })),
+    ...ingresos.map((d, i) => ({ doc: d, etiqueta: ingresos.length > 1 ? `Comprobante de ingresos ${i + 1}` : 'Comprobante de ingresos' })),
+  ];
 }
 
 export function ListaPedidosPanel({ pedidos, sucursales, recargar, setDatos, permitirEstado = true }) {
@@ -57,6 +69,18 @@ export function ListaPedidosPanel({ pedidos, sucursales, recargar, setDatos, per
                     <div className="solicitante__datos">
                       {datosSolicitante(p.financiamiento.solicitante).map(([k, v]) => <div key={k}><span className="t-etq suave">{k}</span><strong className="t-peq-f">{v || '—'}</strong></div>)}
                     </div>
+                    {(() => {
+                      const docs = documentosSolicitante(p.financiamiento.solicitante);
+                      if (!docs.length) return <span className="t-etq suave">Documentos: el cliente no subió archivos{p.canal === 'tienda' ? ' (revisados en sucursal)' : ''}.</span>;
+                      return (
+                        <div className="col" style={{ gap: 6 }}>
+                          <span className="t-etq suave">Documentos para verificar</span>
+                          {esAdmin
+                            ? <div className="fila" style={{ gap: 8, flexWrap: 'wrap' }}>{docs.map(({ doc, etiqueta }, i) => <DocumentoAdjunto key={i} doc={doc} etiqueta={etiqueta} />)}</div>
+                            : <span className="t-peq">{docs.length} archivo{docs.length > 1 ? 's' : ''} · solo administración puede abrirlos</span>}
+                        </div>
+                      );
+                    })()}
                   </div>
                 )}
                 <VistaPedido pedido={p} sucursales={sucursales} />

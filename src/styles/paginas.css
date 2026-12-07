@@ -348,3 +348,10 @@
 .pasos-recuperar li.es-actual span { background: var(--azul-600); border-color: var(--azul-600); color: #fff; }
 .pasos-recuperar li.esta-hecho span { background: var(--exito-50, #e8f7ef); border-color: var(--exito-500, #2f9e6b); color: var(--exito-500, #2f9e6b); }
 .campo-codigo { font-size: 1.75rem !important; letter-spacing: .5em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Archivos elegidos en el financiamiento */
+.archivos-elegidos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.archivos-elegidos li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--fondo); font-size: .875rem; }
+.archivos-elegidos li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subir--error { border-color: var(--error-500, #e5484d) !important; }
+.solicitante .documento__nombre { max-width: 240px; }

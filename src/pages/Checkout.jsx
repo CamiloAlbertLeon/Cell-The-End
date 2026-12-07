@@ -7,7 +7,8 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useCarrito } from '../context/CartContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCargar } from '../hooks/useCargar.js';
-import { listarPlanes, listarSucursales } from '../services/otrosServicios.js';
+import { listarPlanes, listarSucursales, revisarDocumento, guardarDocumento } from '../services/otrosServicios.js';
+import { useToast } from '../context/ToastContext.jsx';
 import { crearPedido, pagarPedido } from '../services/pedidosService.js';
 import { validarCupon } from '../services/anunciosService.js';
 import { obtenerCatalogo } from '../services/productosService.js';
@@ -40,14 +41,38 @@ function Grupo({ icono, titulo, sub, children }) {
     </div>
   );
 }
-function Archivo({ titulo, sub, valor, onElegir }) {
+// Varios archivos (fotos de la cédula, carta de trabajo). Se suben al confirmar.
+function Archivos({ titulo, sub, archivos, max = 2, error, onCambiar }) {
+  const { mostrar } = useToast();
+  function elegir(lista) {
+    const nuevos = [];
+    for (const a of lista) {
+      const problema = revisarDocumento(a);
+      if (problema) { mostrar(`${a.name}: ${problema}`, 'error'); continue; }
+      nuevos.push(a);
+    }
+    const todos = [...archivos, ...nuevos].slice(0, max);
+    if (archivos.length + nuevos.length > max) mostrar(`Máximo ${max} archivos aquí.`, 'error');
+    onCambiar(todos);
+  }
   return (
-    <label className="subir">
-      <Icono nombre={valor ? 'check' : 'subir'} tamano={20} className="acento" />
-      <span className="subir__texto"><strong className="t-peq-f">{titulo}</strong><small className="t-etq suave">{valor || sub}</small></span>
-      <span className="btn btn--suave btn--chico">{valor ? 'Cambiar' : 'Subir'}</span>
-      <input type="file" accept="image/*,application/pdf" className="sr-only" onChange={(e) => onElegir(e.target.files?.[0]?.name || '')} />
-    </label>
+    <div className="col" style={{ gap: 6 }}>
+      <label className={`subir ${error ? 'subir--error' : ''}`}>
+        <Icono nombre={archivos.length ? 'check' : 'subir'} tamano={20} className="acento" />
+        <span className="subir__texto"><strong className="t-peq-f">{titulo}</strong><small className="t-etq suave">{archivos.length ? `${archivos.length} de ${max} archivo${max > 1 ? 's' : ''}` : sub}</small></span>
+        <span className="btn btn--suave btn--chico">{archivos.length >= max ? 'Completo' : archivos.length ? 'Agregar otro' : 'Subir'}</span>
+        <input type="file" multiple={max > 1} disabled={archivos.length >= max} accept="image/*,application/pdf" className="sr-only" onChange={(e) => { elegir([...(e.target.files || [])]); e.target.value = ''; }} />
+      </label>
+      {archivos.length > 0 && (
+        <ul className="archivos-elegidos">
+          {archivos.map((a, i) => (
+            <li key={`${a.name}-${i}`}><Icono nombre="recibo" tamano={16} /><span>{a.name}</span><small className="suave">{Math.max(1, Math.round(a.size / 1024))} KB</small>
+              <button type="button" className="btn-icono" aria-label={`Quitar ${a.name}`} onClick={() => onCambiar(archivos.filter((_, j) => j !== i))}><Icono nombre="cerrar" tamano={14} grosor={2.4} /></button></li>
+          ))}
+        </ul>
+      )}
+      {error && <span className="campo__error">{error}</span>}
+    </div>
   );
 }
 
@@ -70,8 +95,8 @@ export default function Checkout() {
     pago: params.get('pago') === 'financiamiento' ? 'financiamiento' : 'contado',
     tarjeta: '', nombreTarjeta: '', vencimiento: '', cvv: '',
     planId: params.get('plan') || '',
-    cedula: '', vencCedula: '', fotoCedula: '', residencia: usuario?.direccion?.direccion || '', ciudadRes: usuario?.direccion?.ciudad || '', provincia: '', vivienda: 'Propia',
-    situacion: 'Empleado', trabajo: '', ingreso: '', tiempo: '', carta: '',
+    cedula: '', vencCedula: '', fotosCedula: [], residencia: usuario?.direccion?.direccion || '', ciudadRes: usuario?.direccion?.ciudad || '', provincia: '', vivienda: 'Propia',
+    situacion: 'Empleado', trabajo: '', ingreso: '', tiempo: '', cartas: [],
     banco: '', tipoCuenta: 'Ahorro', cuenta: '', titular: '', autorizo: false,
   }));
   const [errores, setErrores] = useState({});
@@ -105,6 +130,7 @@ export default function Checkout() {
     else { e.direccion = [reglas.requerido]; e.ciudad = [reglas.requerido]; }
     if (!fin) Object.assign(e, { tarjeta: [reglas.tarjeta], nombreTarjeta: [reglas.nombre], vencimiento: [reglas.vencimientoTarjeta], cvv: [reglas.cvv] });
     else Object.assign(e, {
+      fotosCedula: [(v) => (v?.length ? '' : 'Sube la foto de tu cédula (frente y reverso).')],
       cedula: [reglas.cedula], vencCedula: [reglas.requerido, (v) => (new Date(v) > new Date() ? '' : 'La cédula debe estar vigente.')],
       residencia: [reglas.requerido], ciudadRes: [reglas.requerido], provincia: [reglas.requerido],
       trabajo: [reglas.requerido], ingreso: [reglas.numeroPositivo], tiempo: [reglas.requerido],
@@ -122,6 +148,12 @@ export default function Checkout() {
     setProcesando(true); setErrorPago('');
     let pedido = null;
     try {
+      // Documentos del financiamiento: se suben a la carpeta privada antes de crear el pedido
+      let fotosCedula = [], cartas = [];
+      if (fin) {
+        fotosCedula = await Promise.all(f.fotosCedula.map((a) => guardarDocumento(a, 'cedula')));
+        cartas = await Promise.all(f.cartas.map((a) => guardarDocumento(a, 'ingresos')));
+      }
       pedido = await crearPedido({
         clienteId: usuario?.id ?? null,
         cliente: { nombre: f.nombre.trim(), telefono: f.telefono.trim(), correo: f.correo.trim() },
@@ -131,9 +163,9 @@ export default function Checkout() {
         plan: fin ? plan : null,
         cupon: totales.descuento ? cupon.codigo : null,
         solicitante: fin ? {
-          cedula: enmascarar(f.cedula, 3), vencimientoCedula: f.vencCedula.slice(0, 7), fotoCedula: f.fotoCedula || null,
+          cedula: enmascarar(f.cedula, 3), vencimientoCedula: f.vencCedula.slice(0, 7), fotosCedula,
           ciudad: f.ciudadRes, provincia: f.provincia, vivienda: f.vivienda, situacionLaboral: f.situacion, lugarTrabajo: f.trabajo,
-          ingresoMensual: Number(f.ingreso), tiempoEmpleo: f.tiempo, cartaTrabajo: f.carta || null,
+          ingresoMensual: Number(f.ingreso), tiempoEmpleo: f.tiempo, comprobantesIngreso: cartas,
           banco: f.banco, tipoCuenta: f.tipoCuenta, cuenta: enmascarar(f.cuenta, 4), titular: f.titular,
         } : null,
       });
@@ -221,7 +253,7 @@ export default function Checkout() {
                     <Campo etiqueta="Número de cédula" error={E.cedula}><input inputMode="numeric" autoComplete="off" value={f.cedula} onChange={set('cedula', mascaras.cedula)} placeholder="000-0000000-0" /></Campo>
                     <Campo etiqueta="Fecha de vencimiento" error={E.vencCedula}><input type="date" value={f.vencCedula} onChange={set('vencCedula')} /></Campo>
                   </div>
-                  <Archivo titulo="Foto de la cédula" sub="Frente y reverso · JPG o PNG" valor={f.fotoCedula} onElegir={(n) => setF({ ...f, fotoCedula: n })} />
+                  <Archivos titulo="Foto de la cédula" sub="Frente y reverso · imagen o PDF, máximo 5 MB cada uno" archivos={f.fotosCedula} max={2} error={E.fotosCedula} onCambiar={(l) => { setF({ ...f, fotosCedula: l }); if (l.length) setErrores((er) => ({ ...er, fotosCedula: '' })); }} />
                 </Grupo>
                 <Grupo icono="casa" titulo="Lugar de residencia">
                   <div className="campos">
@@ -238,7 +270,7 @@ export default function Checkout() {
                     <Campo etiqueta="Ingreso mensual (RD$)" error={E.ingreso}><input type="number" min="0" inputMode="numeric" value={f.ingreso} onChange={set('ingreso')} placeholder="0" /></Campo>
                     <Campo etiqueta="Tiempo en el empleo" error={E.tiempo} className="ancho-total"><input value={f.tiempo} onChange={set('tiempo')} placeholder="Ej.: 2 años" /></Campo>
                   </div>
-                  <Archivo titulo="Carta de trabajo o comprobante de ingresos" sub="PDF o imagen · máximo 5 MB" valor={f.carta} onElegir={(n) => setF({ ...f, carta: n })} />
+                  <Archivos titulo="Carta de trabajo o comprobante de ingresos (opcional)" sub="PDF o imagen · máximo 5 MB, hasta 3 archivos" archivos={f.cartas} max={3} onCambiar={(l) => setF({ ...f, cartas: l })} />
                 </Grupo>
                 <Grupo icono="banco" titulo="Cuenta bancaria" sub="Para el débito automático de las cuotas">
                   <div className="campos">
