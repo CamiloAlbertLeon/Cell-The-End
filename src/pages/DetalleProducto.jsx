@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCargar } from '../hooks/useCargar.js';
-import { obtenerCatalogo, obtenerProducto, fotosDeColor } from '../services/productosService.js';
+import { obtenerCatalogo, obtenerProducto, fotosDeColor, claveColor } from '../services/productosService.js';
 import { listarPlanes } from '../services/otrosServicios.js';
 import { useCarrito } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -33,12 +33,14 @@ export default function DetalleProducto() {
   }, [producto]);
 
   const variante = producto?.variantes.find((v) => v.id === varianteId);
-  // Galería: las fotos del color elegido; si ese color no tiene, las imágenes generales
+  // Galería: primero las fotos del color elegido y después las imágenes generales,
+  // sin repetir y sin las fotos que pertenecen a otro color
   const galeria = useMemo(() => {
     const base = producto?.imagenes || [];
-    const delColor = variante && fotosDeColor(producto, variante.color);
-    if (delColor) return delColor;
-    return variante?.imagen ? [variante.imagen, ...base.filter((x) => x !== variante.imagen)] : base;
+    const delColor = (variante && fotosDeColor(producto, variante.color)) || (variante?.imagen ? [variante.imagen] : []);
+    const deOtros = new Set((producto?.fotosColor || []).filter((c) => !variante || claveColor(c.color) !== claveColor(variante.color)).flatMap((c) => c.imagenes || []));
+    const lista = [...delColor, ...base.filter((x) => !deOtros.has(x))];
+    return [...new Set(lista.filter(Boolean))];
   }, [producto, variante]);
   useEffect(() => { setFoto(0); }, [variante?.color]);
   const enCarrito = items.find((i) => i.varianteId === varianteId)?.cantidad || 0;
